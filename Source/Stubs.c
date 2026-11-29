@@ -55,8 +55,6 @@ STUB(_ZN2al15IUseAudioKeeper2v2Ev)
 STUB(_ZN2al15IUseAudioKeeper2v4Ev)
 STUB(_ZN2al15IUseAudioKeeper2v5Ev)
 
-STUB(_ZN2al11getLanguageEv)
-
 STUB(_ZN4sead22BufferedSafeStringBaseIcE6formatEPKcz)
 STUB(FUN_002911e8)
 
