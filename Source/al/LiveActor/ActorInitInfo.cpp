@@ -38,4 +38,9 @@ void initActorInitInfo(ActorInitInfo* info, const PlacementInfo* placement, cons
     info->initViewIdSelf(placement, baseInfo);
 }
 
+void ActorInitInfo::initNew(const PlacementInfo* placement, const ActorInitInfo& baseInfo)
+{
+    initViewIdSelf(placement, baseInfo);
+}
+
 } // namespace al

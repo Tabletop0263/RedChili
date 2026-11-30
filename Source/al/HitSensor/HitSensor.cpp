@@ -43,4 +43,9 @@ void HitSensor::invalidateBySystem()
     mSensorCount = 0;
 }
 
+void HitSensor::update()
+{
+    mSensorCount = 0;
+}
+
 } // namespace al

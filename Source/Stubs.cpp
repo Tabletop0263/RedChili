@@ -86,23 +86,6 @@ void ExecuteRequestKeeper::request(LiveActor*, int) { }
 
 void SensorHitGroup::remove(HitSensor*) { }
 
-void EffectKeeper::deleteAndClearEffectAll() { }
-void EffectKeeper::update() { }
-
-void ActorActionKeeper::tryStartActionNoAnim(const char*) { }
-
-void Collider::onInvalidate() { }
-
-void HitSensor::update() { }
-
-void ClippingActorHolder::invalidateClipping(LiveActor*) { }
-void ClippingActorHolder::validateClipping(LiveActor*) { }
-void ClippingDirector::endInit() { }
-void CollisionDirector::endInit() { }
-void EffectSystem::startScene() { }
-void FogDirector::endInit() { }
-void ModelKeeper::hide() { }
-
 } // namespace al
 
 namespace nn {
@@ -122,12 +105,11 @@ void ForceDisableLatencyEmulation() { }
 } // namespace nn
 
 namespace al {
+
 void initMapPartsActor(LiveActor*, const ActorInitInfo&) { }
 bool listenStageSwitchOnAppear(IUseStageSwitch*, const FunctorBase&, const FunctorBase&) { return false; }
 void trySyncStageSwitchAppear(LiveActor*) { }
 void trySyncStageSwitchKill(LiveActor*) { }
-void startHitReaction(const LiveActor*, const char*) { }
-bool tryGetArg0(int*, const PlacementInfo&) { return false; }
 
 } // namespace al
 
@@ -135,7 +117,19 @@ bool tryGetArg0(int*, const PlacementInfo&) { return false; }
 
 namespace al {
 
-SensorHitGroup::SensorHitGroup(int, const char*) { }
+void EffectKeeper::deleteAndClearEffectAll() { }
+void EffectKeeper::update() { }
+
+void Collider::onInvalidate() { }
+
+void ClippingActorHolder::invalidateClipping(LiveActor*) { }
+void ClippingActorHolder::validateClipping(LiveActor*) { }
+
+void ClippingDirector::endInit() { }
+void CollisionDirector::endInit() { }
+void EffectSystem::startScene() { }
+void FogDirector::endInit() { }
+void ModelKeeper::hide() { }
 
 const sead::Matrix34f* getJointMtxPtr(ModelKeeper*, const char*) { return nullptr; }
 
@@ -155,16 +149,15 @@ void StageResourceKeeper::initAndLoadResource(const char*, int, sead::Heap*) { }
 
 CreateFuncPtr<LiveActor>::Type ActorFactory::getCreator(const char*) const { return nullptr; }
 
-void ActorInitInfo::initNew(const ByamlIter*, const ActorInitInfo&) { }
-
 } // namespace al
 
 namespace alByamlLocalUtil {
 bool verifiByaml(const u8*) { return false; }
-}
+} // namespace alByamlLocalUtil
 
 namespace al {
 bool isInStack(const void*) { return false; }
+bool tryGetArg0(int*, const PlacementInfo&) { return false; }
 }
 
 namespace nn {
