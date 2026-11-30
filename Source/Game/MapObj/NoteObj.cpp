@@ -32,7 +32,9 @@ NoteObj::NoteObj(NoteObjGenerator* generator)
     rp::createCoinRotater();
 }
 
-extern "C" void FUN_00270fc4(al::LiveActor*, float, int); // MtxConnector (?)
+extern "C" void FUN_00270fc4(al::LiveActor*, float, int) // MtxConnector (?)
+{
+}
 
 static const char* sNoteObjArchive = "NoteObj";
 

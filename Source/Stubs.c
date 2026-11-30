@@ -153,7 +153,6 @@ STUB(_ZN2al12getCameraPosEv)
 STUB(_ZN2al21initStageSwitchAppearEPNS_15IUseStageSwitchERKNS_13ActorInitInfoE)
 STUB(_ZN2al24trySyncStageSwitchAppearEPNS_9LiveActorE)
 
-STUB(FUN_00270fc4)
 STUB(_ZN2al39initActorWithArchiveNameNoPlacementInfoEPNS_9LiveActorERKNS_13ActorInitInfoERKN4sead14SafeStringBaseIcEEPKc)
 STUB(FUN_0026c70c)
 STUB(_ZN2al20addVelocityToGravityEPNS_9LiveActorEf)
