@@ -21,4 +21,6 @@ void SwitchAreaDirector::movement()
         mSwitchKeepOnAreaGroup->update(pos);
 }
 
+void SwitchAreaDirector::unk1() { }
+
 } // namespace al

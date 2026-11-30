@@ -58,4 +58,6 @@ void updateHitSensorsAll(al::LiveActor* actor)
     actor->getHitSensorKeeper()->update();
 }
 
+bool al::isSensorPlayerOrEnemyAttack(al::HitSensor const*) { return false; }
+
 } // namespace alSensorFunction
