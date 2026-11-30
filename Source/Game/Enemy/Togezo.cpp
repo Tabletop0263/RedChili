@@ -100,7 +100,10 @@ void Togezo::exeSearch()
     }
 }
 
-extern "C" bool FUN_0026b6cc(WalkerStateWander*, const sead::Vector3f& trans);
+extern "C" bool FUN_0026b6cc(WalkerStateWander*, const sead::Vector3f& trans)
+{
+    return false;
+}
 
 void Togezo::exeChase()
 {
@@ -120,7 +123,9 @@ NON_MATCHING // inline nops
         al::setNerve(this, &NrvTogezo::Wander);
 }
 
-extern "C" void FUN_00279158(Togezo*, const EnemyStateBlowDown*);
+extern "C" void FUN_00279158(Togezo*, const EnemyStateBlowDown*)
+{
+}
 
 void Togezo::exeBlowDown()
 {
