@@ -108,7 +108,6 @@ STUB(_ZN2al8Sequence6updateEv)
 
 STUB(_ZN15ProductSequence6updateEv)
 STUB(_ZNK15ProductSequence12isDisposableEv)
-STUB(FUN_0025ba7c)
 
 STUB(_ZN19StageStartParamBase3gapEv)
 STUB(_ZN19StageStartParamBase4gap2Ev)
@@ -118,7 +117,6 @@ STUB(_ZN22ProductStageStartParam7getUnk2Ev)
 STUB(_ZN22ProductStageStartParam7getUnk3Ev)
 STUB(_ZN22ProductStageStartParam7getUnk4Ev)
 
-STUB(FUN_0025ddd0)
 
 STUB(_ZN15ProductSequence13exeMysteryBoxEv)
 STUB(_ZN15ProductSequence15exeCourseSelectEv)

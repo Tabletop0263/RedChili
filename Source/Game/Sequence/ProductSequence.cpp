@@ -43,7 +43,10 @@ ProductSequence::ProductSequence(const char* name)
 
 NON_MATCHING void ProductSequence::init() { } // needed for vtable
 
-extern "C" bool FUN_0025ba7c(const char*);
+extern "C" bool FUN_0025ba7c(const char*)
+{
+    return false;
+}
 
 void ProductSequence::exeTitle()
 {
@@ -69,7 +72,10 @@ void ProductSequence::exeKinopioHouse()
     }
 }
 
-extern "C" bool FUN_0025ddd0();
+extern "C" bool FUN_0025ddd0()
+{
+    return false;
+}
 
 void ProductSequence::exeEnding()
 {
