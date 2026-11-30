@@ -13,7 +13,6 @@ KeyPoseKeeper::KeyPoseKeeper()
 {
 }
 
-NON_MATCHING
 // puts size of KeyPose in r7 and does weird stuff
 void KeyPoseKeeper::init(const ActorInitInfo& info)
 {
@@ -46,12 +45,9 @@ const KeyPose* KeyPoseKeeper::getNextKeyPose() const
     return &mKeyPoses[idx];
 }
 
-NON_MATCHING
 // r4 not being pushed
 const sead::Vector3f& getCurrentKeyTrans(const KeyPoseKeeper* p) { return p->getCurrentKeyPose()->getTrans(); }
-NON_MATCHING
 const sead::Vector3f& getNextKeyTrans(const KeyPoseKeeper* p) { return p->getNextKeyPose()->getTrans(); }
-NON_MATCHING
 const PlacementInfo* getNextKeyPlacementInfo(const KeyPoseKeeper* p) { return p->getNextKeyPose()->getPlacementInfo(); }
 
 } // namespace al

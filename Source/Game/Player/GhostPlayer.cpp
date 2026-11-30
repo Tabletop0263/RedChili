@@ -35,7 +35,6 @@ GhostPlayer::GhostPlayer(const sead::SafeString& name)
     recorder->initGhostPlayer(this);
 }
 
-NON_MATCHING
 void GhostPlayer::init(const al::ActorInitInfo& info) { }
 
 void GhostPlayer::kill()
@@ -68,12 +67,8 @@ bool GhostPlayer::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* me)
     return false;
 }
 
-NON_MATCHING
 void GhostPlayer::control() { }
 
-NON_MATCHING
 void GhostPlayer::exeHide() { }
-NON_MATCHING
 void GhostPlayer::exeBegin() { }
-NON_MATCHING
 void GhostPlayer::exeNrv5() { }

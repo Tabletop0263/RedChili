@@ -10,7 +10,6 @@ SwitchAreaDirector::SwitchAreaDirector()
 {
 }
 
-NON_MATCHING
 // not using stm for vector copy
 void SwitchAreaDirector::movement()
 {

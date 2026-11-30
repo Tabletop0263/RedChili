@@ -3,7 +3,6 @@
 
 namespace al {
 
-NON_MATCHING
 AreaObj::AreaObj(const char* name)
     : mName(name)
     , mAreaShape(nullptr)

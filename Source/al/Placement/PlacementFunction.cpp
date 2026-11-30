@@ -67,7 +67,6 @@ int calcLinkChildNum(const ActorInitInfo& info)
     return 0;
 }
 
-NON_MATCHING
 // 4 bytes less on stack ?
 bool tryGetTrans(sead::Vector3f* out, const ActorInitInfo& info)
 {

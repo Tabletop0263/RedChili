@@ -3,7 +3,6 @@
 
 namespace al {
 
-NON_MATCHING
 StageSwitchKeeper::StageSwitchKeeper()
     : mSwitches(nullptr)
     , mSwitchCount(0)

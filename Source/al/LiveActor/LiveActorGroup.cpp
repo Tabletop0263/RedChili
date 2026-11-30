@@ -2,7 +2,6 @@
 
 namespace al {
 
-NON_MATCHING // stupid
 LiveActorGroup::LiveActorGroup(const char* name, int bufSize)
     : mName(name)
 {

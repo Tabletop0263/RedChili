@@ -7,7 +7,6 @@ AreaShapeCube::AreaShapeCube(bool isCubeBase)
 {
 }
 
-NON_MATCHING
 // comparison is different
 bool AreaShapeCube::isInVolume(const sead::Vector3f& trans) const
 {

@@ -4,7 +4,6 @@
 namespace rp {
 
 #pragma no_inline
-NON_MATCHING
 // linker shenanigans
 PlayerActor* getPlayerActor()
 {

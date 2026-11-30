@@ -2,7 +2,6 @@
 
 namespace al {
 
-NON_MATCHING
 const char* getLanguage()
 {
     return "English";

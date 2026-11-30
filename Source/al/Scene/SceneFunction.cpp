@@ -5,7 +5,6 @@
 
 namespace al {
 
-NON_MATCHING
 // WIP
 void initPlacementMap(Scene* scene, const Resource* stageArchive, const ActorInitInfo& infoTemplate, const char* infoIterName)
 {

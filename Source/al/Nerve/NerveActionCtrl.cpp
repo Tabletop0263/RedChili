@@ -2,7 +2,6 @@
 #include "al/Util/StringUtil.h"
 
 // instruction order (5)
-NON_MATCHING al::NerveAction::NerveAction()
     : mNextNode(nullptr)
 {
     alNerveFunction::NerveActionCollector::getCurrentCollector()->addNerve(this);

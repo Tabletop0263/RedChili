@@ -3,7 +3,6 @@
 
 namespace al {
 
-NON_MATCHING // unnecessary streq for mConvertNameData missing
 ActorFactory::ActorFactory()
     : mArchive(nullptr)
     , mConvertNameData(nullptr)

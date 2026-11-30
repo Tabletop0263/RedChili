@@ -106,7 +106,6 @@ void validateCollisionPartsBySystem(LiveActor* actor)
 
 // ModelKeeper
 
-NON_MATCHING
 // optimization is too smart
 void hideModel(LiveActor* actor)
 {
@@ -120,7 +119,6 @@ void hideModel(LiveActor* actor)
     actor->getLiveActorFlag().isHideModel = true;
 }
 
-NON_MATCHING
 // register swap, maybe inlined
 bool tryStartMclAnimIfExist(LiveActor* actor, const char* animName)
 {
@@ -132,7 +130,6 @@ bool tryStartMclAnimIfExist(LiveActor* actor, const char* animName)
     return false;
 }
 
-NON_MATCHING
 // ldr for getting ModelKeeper is optimized
 void calcJointPos(sead::Vector3f* out, const LiveActor* actor, const char* jointName)
 {
@@ -170,14 +167,12 @@ void startNerveAction(LiveActor* actor, const char* actionName)
     alNerveFunction::setNerveAction(actor, actionName);
 }
 
-NON_MATCHING
 // registers
 void initNerve(LiveActor* actor, const Nerve* nerve, int maxNerveStates)
 {
     actor->initNerveKeeper(new NerveKeeper(actor, nerve, maxNerveStates));
 }
 
-NON_MATCHING
 // registers, too big for tail-reorder
 void initNerveAction(LiveActor* actor, const char* name, alNerveFunction::NerveActionCollector* collector, int maxNerveStates)
 {

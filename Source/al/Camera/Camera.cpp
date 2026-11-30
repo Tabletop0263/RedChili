@@ -5,7 +5,6 @@
 
 namespace al {
 
-NON_MATCHING // vtable
 Camera::Camera(const char* name)
     : mName(name)
     , _8(sead::Vector3f::zero)

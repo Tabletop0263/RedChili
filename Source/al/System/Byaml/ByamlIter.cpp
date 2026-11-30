@@ -58,7 +58,6 @@ int ByamlIter::getKeyIndex(const char* key) const
 }
 
 #pragma no_inline
-NON_MATCHING
 bool ByamlIter::getByamlDataByKey(ByamlData* out, const char* key) const
 {
     if (isTypeHash()) {

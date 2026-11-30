@@ -3,7 +3,6 @@
 
 namespace al {
 
-NON_MATCHING // compiler completely skips _4 _10 (????????)
 RailRider::RailRider(Rail* rail)
     : mRail(rail)
     , mCurrentPos(sead::Vector3f::zero)

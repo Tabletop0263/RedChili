@@ -5,7 +5,6 @@
 
 namespace al {
 
-NON_MATCHING
 // r5 <-> r6
 void HitSensorKeeper::attackSensor()
 {

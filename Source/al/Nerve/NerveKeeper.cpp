@@ -25,7 +25,6 @@ const Nerve* NerveKeeper::getCurrentNerve() const
         return mEndNerve;
 }
 
-NON_MATCHING void NerveKeeper::update()
 {
     tryChangeNerve();
     mNerve->execute(this);

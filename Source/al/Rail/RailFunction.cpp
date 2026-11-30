@@ -3,7 +3,6 @@
 
 namespace al {
 
-NON_MATCHING
 // 4 instructions scrambled at the end
 void setSyncRailToStart(LiveActor* actor)
 {

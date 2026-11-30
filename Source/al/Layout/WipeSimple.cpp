@@ -33,7 +33,6 @@ void WipeSimple::exeWait()
         startAction(this, "Wait");
 }
 
-NON_MATCHING
 // float math
 void WipeSimple::exeOpen()
 {

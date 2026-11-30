@@ -6,7 +6,6 @@ public:
     virtual const char* getStageDataName() { return "KoopaLastStage"; }
 };
 
-NON_MATCHING
 ProductStateStage::ProductStateStage(ProductSequence* parent, ProductStageStartParam* startParam, const al::LayoutInitInfo& info)
     : HostStateBase(parent, "ステージステート")
     , mStageStartParam(startParam)

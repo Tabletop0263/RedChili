@@ -8,7 +8,6 @@
 
 namespace al {
 
-NON_MATCHING // something with mBaseMtx
 EffectObj::EffectObj(const sead::SafeString& name)
     : MapObjActor(name)
     , mBaseMtx(sead::Matrix34f::ident)

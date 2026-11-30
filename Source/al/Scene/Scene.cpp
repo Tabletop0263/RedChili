@@ -31,7 +31,6 @@ void Scene::kill()
     mIsAlive = false;
 }
 
-NON_MATCHING
 void Scene::movement()
 {
     if (mIsAlive) {
@@ -51,7 +50,6 @@ AudioKeeper* Scene::getAudioKeeper() const
     return mAudioKeeper;
 }
 
-NON_MATCHING
 void Scene::initAndLoadStageResource(const char* stageName, int scenario, sead::Heap* heap)
 {
     mResourceKeeper = new StageResourceKeeper;

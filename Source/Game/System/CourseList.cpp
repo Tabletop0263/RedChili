@@ -41,14 +41,12 @@ CourseList::Course::Course(const al::ByamlIter* course)
 
 #pragma push
 #pragma no_inline
-NON_MATCHING
 bool CourseList::Course::isCourseTypeStage(CourseType type)
 {
     return type <= 4;
 }
 #pragma pop
 
-NON_MATCHING
 // strings and random mov r1, r4
 CourseList::World::World(const al::ByamlIter* world)
     : mCourses(nullptr)
@@ -101,7 +99,6 @@ CourseList::CourseList()
     init(al::findOrCreateResource("ObjectData/GameSystemDataTable"));
 }
 
-NON_MATCHING
 void CourseList::init(const al::Resource* gameSystemDataTable)
 {
     mCourseList = new List(al::ByamlIter(gameSystemDataTable->getByml("CourseList")));
