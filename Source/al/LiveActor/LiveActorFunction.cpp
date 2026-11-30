@@ -10,6 +10,7 @@
 #include "al/Math/MtxUtil.h"
 #include "al/Model/ModelKeeper.h"
 #include "al/Nerve/NerveFunction.h"
+#include "armcc_compat.h"
 
 void alLiveActorFunction::calcAnimDirect(al::LiveActor* actor)
 {
@@ -159,7 +160,7 @@ float getSensorRadius(const LiveActor* actor, const char* sensorName)
 }
 
 // NerveKeeper
-#pragma no_inline
+ARMCC_NO_INLINE
 void startNerveAction(LiveActor* actor, const char* actionName)
 {
     if (actor->getActorActionKeeper())

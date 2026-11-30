@@ -1,9 +1,10 @@
 #include "Game/Player/PlayerFunction.h"
 #include "Game/System/Application.h"
+#include "armcc_compat.h"
 
 namespace rp {
 
-#pragma no_inline
+ARMCC_NO_INLINE
 // linker shenanigans
 PlayerActor* getPlayerActor()
 {

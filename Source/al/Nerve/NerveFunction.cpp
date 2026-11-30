@@ -1,6 +1,7 @@
 #include "al/Nerve/NerveFunction.h"
 #include "al/Nerve/NerveActionCtrl.h"
 #include "al/Nerve/NerveStateCtrl.h"
+#include "armcc_compat.h"
 
 namespace al {
 
@@ -10,7 +11,7 @@ bool isNerve(const IUseNerve* p, const Nerve* nerve)
     return p->getNerveKeeper()->getCurrentNerve() == nerve;
 }
 
-#pragma no_inline
+ARMCC_NO_INLINE
 void setNerve(IUseNerve* p, const Nerve* nerve)
 {
     p->getNerveKeeper()->setNerve(nerve);

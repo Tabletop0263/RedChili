@@ -1,5 +1,6 @@
 #include "al/KeyPose/KeyPoseKeeper.h"
 #include "al/Placement/PlacementFunction.h"
+#include "armcc_compat.h"
 
 namespace al {
 
@@ -29,7 +30,7 @@ void KeyPoseKeeper::init(const ActorInitInfo& info)
 }
 
 const KeyPose* KeyPoseKeeper::getCurrentKeyPose() const { return &mKeyPoses[mCurrentKeyPoseIdx]; }
-#pragma no_inline
+ARMCC_NO_INLINE
 const KeyPose* KeyPoseKeeper::getNextKeyPose() const
 {
     int idx;

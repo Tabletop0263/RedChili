@@ -1,4 +1,5 @@
 #include "al/System/Byaml/ByamlIter.h"
+#include "armcc_compat.h"
 #include "al/System/Byaml/ByamlData.h"
 #include "al/System/Byaml/ByamlHashIter.h"
 #include "al/System/Byaml/ByamlStringTableIter.h"
@@ -57,7 +58,7 @@ int ByamlIter::getKeyIndex(const char* key) const
     return iter.findStringIndex(key);
 }
 
-#pragma no_inline
+ARMCC_NO_INLINE
 bool ByamlIter::getByamlDataByKey(ByamlData* out, const char* key) const
 {
     if (isTypeHash()) {
@@ -95,7 +96,7 @@ bool ByamlIter::tryGetFloatByKey(float* out, const char* key) const
     return false;
 }
 
-#pragma inline
+ARMCC_INLINE
 bool ByamlIter::tryConvertBool(bool* out, const ByamlData* data) const
 {
     if (data->getType() == ByamlDataType_Int || data->getType() == ByamlDataType_Bool) {
@@ -105,7 +106,7 @@ bool ByamlIter::tryConvertBool(bool* out, const ByamlData* data) const
     return false;
 }
 
-#pragma inline
+ARMCC_INLINE
 bool ByamlIter::tryConvertInt(int* out, const ByamlData* data) const
 {
     if (data->getType() == ByamlDataType_Int) {
@@ -115,7 +116,7 @@ bool ByamlIter::tryConvertInt(int* out, const ByamlData* data) const
     return false;
 }
 
-#pragma inline
+ARMCC_INLINE
 bool ByamlIter::tryConvertFloat(float* out, const ByamlData* data) const
 {
     if (data->getType() == ByamlDataType_Float) {

@@ -2,6 +2,7 @@
 #include "Game/System/Application.h"
 #include "al/Resource/Resource.h"
 #include "al/Util/StringUtil.h"
+#include "armcc_compat.h"
 
 CourseList::Course::Course(const al::ByamlIter* course)
     : mCourseType(CourseType_Normal)
@@ -39,13 +40,13 @@ CourseList::Course::Course(const al::ByamlIter* course)
     course->tryGetIntByKey(&mCoinCollectNum, "CollectCoinNum");
 }
 
-#pragma push
-#pragma no_inline
+ARMCC_PRAGMA_PUSH
+ARMCC_NO_INLINE
 bool CourseList::Course::isCourseTypeStage(CourseType type)
 {
     return type <= 4;
 }
-#pragma pop
+ARMCC_PRAGMA_POP
 
 // strings and random mov r1, r4
 CourseList::World::World(const al::ByamlIter* world)

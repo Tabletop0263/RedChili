@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.24)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# GCC-compatible build (no ARMCC required)
+# To build with ARMCC instead, use the original CMakeLists.txt.armcc
+
+project(RedPepper C CXX)
+
+file(GLOB_RECURSE csourcefiles "Source/*.c")
+file(GLOB_RECURSE cxxsourcefiles "Source/*.cpp")
+
+add_executable(RedPepper ${csourcefiles} ${cxxsourcefiles})
+
+target_include_directories(RedPepper PUBLIC 
+    ${CMAKE_SOURCE_DIR}/Include
+    ${CMAKE_SOURCE_DIR}/Library/RedPepper-Headers/Include
+    ${CMAKE_SOURCE_DIR}/Library/sead/Include
+    ${CMAKE_SOURCE_DIR}/Library/nnsdk/Include
+)
+
+target_compile_definitions(RedPepper PUBLIC NON_MATCHING=)
+
+# GCC/Clang-compatible flags (ARMCC flags removed)
+target_compile_options(RedPepper PUBLIC 
+    $<$<COMPILE_LANGUAGE:CXX>:
+        -std=c++17 -O2 -Wall -Wno-macro-redefined
+        -fno-rtti -fno-exceptions
+    >
+    $<$<COMPILE_LANGUAGE:C>:
+        -std=c99 -O2 -Wall -Wno-macro-redefined
+    >
+)

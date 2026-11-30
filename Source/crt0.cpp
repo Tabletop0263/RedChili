@@ -5,6 +5,7 @@
 #include <nn/srv/detail/srv_Service.h>
 #include <sead/prim/seadSafeString.h>
 #include <cstdarg>
+#include "armcc_compat.h"
 
 extern "C" void nninitRegion()
 {
@@ -63,17 +64,18 @@ void sead::BufferedSafeStringBase<T>::format(const char*, ...) { }
 template <typename T>
 void sead::BufferedSafeStringBase<T>::formatV(const char*, std::__va_list) { }
 
-// clang-format off
-extern "C" __asm void __ctr_start()   
+// ARMCC __asm entry point -- GCC-compatible replacement
+// On ARMCC this was the actual __ctr_start entry point with inline assembly.
+// For GCC/host builds, this calls the same init sequence as a regular function.
+extern "C" void __ctr_start()
 {
-    bl __cpp(nninitRegion)
-    bl __cpp(nninitLocale)
-    bl __cpp(nninitSystem)
-    bl __cpp(nninitStartUp)
-    bl __cpp(__cpp_initialize_aeabi_) // this is being nopped
-    bl __cpp(nninitCallStaticInitializers)
-    bl __cpp(nninitSetup)
-    bl __cpp(nnMain)
-    b __cpp(nn::svc::ExitProcess)
+    nninitRegion();
+    nninitLocale();
+    nninitSystem();
+    nninitStartUp();
+    // __cpp_initialize_aeabi_ is being nopped
+    nninitCallStaticInitializers();
+    nninitSetup();
+    nnMain();
+    nn::svc::ExitProcess();
 }
-// clang-format on

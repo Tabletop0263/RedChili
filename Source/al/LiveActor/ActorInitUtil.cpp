@@ -1,15 +1,16 @@
 #include "al/LiveActor/ActorInitUtil.h"
 #include "al/Placement/PlacementFunction.h"
 #include "al/Util/StringUtil.h"
+#include "armcc_compat.h"
 
 namespace al {
 
-#pragma push
-#pragma no_inline
+ARMCC_PRAGMA_PUSH
+ARMCC_NO_INLINE
 static void initActorImpl(LiveActor* actor, const ActorInitInfo& info, const sead::SafeString& objectName, const sead::SafeString& archivePath, const char* suffix = nullptr)
 { // placeholder
 }
-#pragma pop
+ARMCC_PRAGMA_POP
 
 // SafeString construction backwards
 void initActor(LiveActor* actor, const ActorInitInfo& info)

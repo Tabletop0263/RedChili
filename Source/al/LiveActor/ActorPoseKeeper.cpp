@@ -1,5 +1,6 @@
 #include "al/LiveActor/ActorPoseKeeper.h"
 #include "al/LiveActor/LiveActor.h"
+#include "armcc_compat.h"
 
 namespace al {
 
@@ -24,7 +25,7 @@ sead::Vector3f* ActorPoseKeeperBase::getFrontPtr() { return nullptr; }
 sead::Quatf* ActorPoseKeeperBase::getQuatPtr() { return nullptr; }
 sead::Vector3f* ActorPoseKeeperBase::getGravityPtr() { return nullptr; }
 
-#pragma no_inline
+ARMCC_NO_INLINE
 ActorPoseKeeperTFSV::ActorPoseKeeperTFSV()
     : ActorPoseKeeperBase()
     , mFront(sead::Vector3f::ez)
@@ -40,7 +41,7 @@ sead::Vector3f* ActorPoseKeeperTFSV::getScalePtr() { return &mScale; }
 sead::Vector3f* ActorPoseKeeperTFSV::getVelocityPtr() { return &mVelocity; }
 sead::Vector3f* ActorPoseKeeperTFSV::getFrontPtr() { return &mFront; }
 
-#pragma no_inline
+ARMCC_NO_INLINE
 ActorPoseKeeperTFGSV::ActorPoseKeeperTFGSV()
     : ActorPoseKeeperTFSV()
     , mGravity(sead::Vector3f(0, -1, 0))
@@ -50,7 +51,7 @@ ActorPoseKeeperTFGSV::ActorPoseKeeperTFGSV()
 const sead::Vector3f& ActorPoseKeeperTFGSV::getGravity() const { return mGravity; }
 sead::Vector3f* ActorPoseKeeperTFGSV::getGravityPtr() { return &mGravity; }
 
-#pragma no_inline
+ARMCC_NO_INLINE
 ActorPoseKeeperTQSV::ActorPoseKeeperTQSV()
     : ActorPoseKeeperBase()
     , mQuat(sead::Quatf::unit)
@@ -66,7 +67,7 @@ sead::Vector3f* ActorPoseKeeperTQSV::getScalePtr() { return &mScale; }
 sead::Vector3f* ActorPoseKeeperTQSV::getVelocityPtr() { return &mVelocity; }
 sead::Quatf* ActorPoseKeeperTQSV::getQuatPtr() { return &mQuat; }
 
-#pragma no_inline
+ARMCC_NO_INLINE
 ActorPoseKeeperTRSV::ActorPoseKeeperTRSV()
     : ActorPoseKeeperBase()
     , mRotate(sead::Vector3f(0, 0, 0))

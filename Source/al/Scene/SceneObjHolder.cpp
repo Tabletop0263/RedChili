@@ -1,5 +1,6 @@
 #include "al/Scene/SceneObjHolder.h"
 #include "Game/System/Application.h"
+#include "armcc_compat.h"
 
 namespace SceneObjFactory {
 
@@ -9,7 +10,7 @@ al::SceneObjHolder* createSceneObjHolder() { return nullptr; }
 
 namespace al {
 
-#pragma no_inline // probably belongs in another file
+ARMCC_NO_INLINE // probably belongs in another file
 SceneObjHolder* getSceneObjHolder()
 {
     return al::getApplication()->getSceneObjHolder();
