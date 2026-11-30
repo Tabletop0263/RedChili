@@ -82,16 +82,19 @@ This fork adds support for an 800px wide top screen (doubled from the default 40
 
 Patches the retail ROM (`Super Mario 3D Land (Europe) (Rev 2).3ds`) to use an 800px wide top screen:
 
-- Scans for 32-bit LE width=400 constants in ROM data sections
+- Scans for screen width constants (400 -> 800) in ROM data sections
 - Skips code.bin (0x1EB700–0x22B830) since it's encrypted ARM code
-- Scores each location by surrounding context (height neighbors, clustering)
-- Default: patches only MEDIUM+ confidence locations (3 locations at `0x06bb0cf1`, `0x06bb0cf9`, `0x06bb0d01`)
-- Use `--force` to patch all 23 locations including LOW confidence ones
+- Confidence scoring:
+  - **HIGH**: 16-bit LE pair H=240 immediately followed by W=400 (1 location: `0x069b2b4c`)
+  - **MEDIUM**: aligned 32-bit LE 400 in a width table (0 locations)
+  - **LOW**: isolated 400 with no height neighbors (23 locations — likely coincidental)
+- Default: patches only HIGH confidence (1 location)
+- Use `--force` to patch all locations including MEDIUM and LOW
 - Output: `Super Mario 3D Land (Europe) (En,Fr,De,Es,It,Nl,Pt,Ru) (Rev 2) [800px Wide Mode].3ds`
 
 **Note:** Code.bin (encrypted ARM code) still contains 400px constants that cannot be safely patched. The decompiled graphics subsystem provides the replacement code path for the 800px mode.
 
-**Verification:** None of these patches have been tested on hardware or emulator. The 3 medium-confidence locations form a cluster at `0x06bb0cf1`–`0x06bb0d01` which is likely a width table, but this is unconfirmed.
+**Verification:** Only 1 of 23 candidate 400 values has real evidence of being a screen width constant (at `0x069b2b4c`, immediately preceded by H=240 at `0x069b2b4a`). None of these patches have been tested on hardware or emulator.
 
 ## Credits
 - [open-ead/sead](https://github.com/open-ead/sead)

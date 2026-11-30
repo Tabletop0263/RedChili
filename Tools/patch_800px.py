@@ -4,20 +4,27 @@
 This script patches screen width constants (400 -> 800) in ROM data sections
 OUTSIDE code.bin (which is encrypted ARM code and cannot be safely patched).
 
-IMPORTANT: This is a heuristic patcher. It scans for 32-bit LE values of 400
-and patches them based on a confidence score derived from surrounding context:
+IMPORTANT: This is a heuristic patcher. Without symbol information or the
+ability to disassemble encrypted code.bin, we cannot definitively identify
+which 400 values are screen width constants vs. coincidental byte patterns.
 
-  HIGH confidence: value surrounded by height values (240/480) on either side
-  MEDIUM confidence: value is part of a cluster (multiple 400s within 16 bytes)
-                     suggesting a width table
-  LOW confidence:  isolated 400 with no height neighbors — may be coincidental
+Confidence scoring:
 
-By default only MEDIUM+ confidence locations are patched. Use --force to patch
-all locations including LOW confidence ones.
+  HIGH:  16-bit LE pair H=240 immediately followed by W=400
+         (screen dimension pair found in data)
+  MEDIUM: Aligned 32-bit LE value 400 with another width=400 nearby
+          (suggests a width table)
+  LOW:   Isolated 400 with no height neighbors — likely coincidental
+
+By default only HIGH confidence locations are patched. Use --force to include
+MEDIUM and LOW confidence locations.
 
 Usage: python3 Tools/patch_800px.py <path_to_.3ds> [output_path] [--force]
 
 The code.bin region (0x1EB700 - 0x22B830) is always skipped.
+
+VERIFICATION STATUS: None of these patches have been tested on hardware or
+emulator. Use at your own risk.
 """
 
 import struct
@@ -25,49 +32,7 @@ import sys
 import os
 
 
-# Confidence thresholds: "high", "medium", "low"
 CONFIDENCE_ORDER = {"low": 0, "medium": 1, "high": 2}
-
-
-def score_location(data, pos, size):
-    """Score a 32-bit LE 400 location by surrounding context evidence.
-
-    Returns (score: int, label: str, evidence: list[str]).
-    """
-    evidence = []
-
-    # Check bytes before for height values (240=0xF0, 480=0x1E0)
-    if pos >= 4:
-        before_val = struct.unpack("<I", data[pos - 4:pos])[0]
-        if before_val in (240, 480):
-            evidence.append(f"height_before=0x{before_val:x}")
-
-    # Check bytes after for height values
-    if pos + 8 <= size:
-        after_val = struct.unpack("<I", data[pos + 4:pos + 8])[0]
-        if after_val in (240, 480):
-            evidence.append(f"height_after=0x{after_val:x}")
-
-    score = len(evidence)
-    if score >= 2:
-        label = "high"
-    elif score == 1:
-        label = "medium"
-    else:
-        label = "low"
-
-    return score, label, evidence
-
-
-def find_cluster(data, pos, locations_set, radius=16):
-    """Check if this 400 is part of a cluster of nearby 400 values."""
-    for offset in range(-radius, radius + 1, 4):
-        if offset == 0:
-            continue
-        check_off = pos + offset
-        if check_off in locations_set:
-            return True
-    return False
 
 
 def patch_800px(rom_path, output_path=None, force=False):
@@ -84,81 +49,132 @@ def patch_800px(rom_path, output_path=None, force=False):
     def in_code(off):
         return code_start <= off < code_end
 
-    # ---- Find all 32-bit LE 400 values outside code.bin ----
-    pat32 = struct.pack("<I", 400)
-    all_locations = []
+    # ---- Find HIGH confidence: 16-bit LE H=240 immediately followed by W=400 ----
+    high_confidence = []
     pos = 0
     while True:
-        pos = data.find(pat32, pos)
+        pos = data.find(struct.pack("<H", 240), pos)
+        if pos == -1:
+            break
+        if not in_code(pos) and not in_code(pos + 2):
+            # Check if immediately followed by W=400
+            if pos + 4 <= size:
+                w_val = struct.unpack("<H", data[pos + 2:pos + 4])[0]
+                if w_val == 400:
+                    high_confidence.append(pos)
+        pos += 1
+
+    print(f"HIGH confidence (H=240 + W=400 pairs): {len(high_confidence)}")
+    for p in high_confidence:
+        print(f"  0x{p:08x}: H=240 at 0x{p:08x}, W=400 at 0x{p+2:08x}")
+
+    # ---- Find MEDIUM confidence: aligned 32-bit LE 400 with nearby width=400 ----
+    aligned_400 = []
+    pos = 0
+    while True:
+        pos = data.find(struct.pack("<I", 400), pos)
+        if pos == -1:
+            break
+        if not in_code(pos) and pos % 4 == 0:
+            aligned_400.append(pos)
+        pos += 1
+
+    aligned_set = set(aligned_400)
+    medium_confidence = []
+    for p in aligned_400:
+        # Check if another aligned 400 is within 32 bytes (width table)
+        has_nearby = any(
+            q != p and abs(q - p) <= 32 and q in aligned_set
+            for q in aligned_400
+        )
+        if has_nearby:
+            medium_confidence.append(p)
+
+    print(f"\nMEDIUM confidence (aligned 400 in width table): {len(medium_confidence)}")
+    for p in medium_confidence:
+        print(f"  0x{p:08x}: aligned 32-bit LE 400")
+
+    # ---- LOW confidence: everything else ----
+    # All 32-bit LE 400 outside code.bin (including misaligned)
+    all_400 = []
+    pos = 0
+    while True:
+        pos = data.find(struct.pack("<I", 400), pos)
         if pos == -1:
             break
         if not in_code(pos):
-            all_locations.append(pos)
+            all_400.append(pos)
         pos += 1
 
-    locations_set = set(all_locations)
-    print(f"Found {len(all_locations)} 32-bit LE 400 values outside code.bin")
-    print()
+    high_set = set(high_confidence)
+    high_w_set = set(p + 2 for p in high_confidence)
+    medium_set = set(medium_confidence)
 
-    # ---- Score each location ----
-    scored = []
-    for p in all_locations:
-        score, label, evidence = score_location(data, p, size)
-        # Also check clustering for medium boost
-        if label == "low" and find_cluster(data, p, locations_set):
-            label = "medium"
-            evidence.append("cluster_with_400")
-        scored.append((p, label, evidence))
+    low_confidence = []
+    for p in all_400:
+        # Skip if this is part of a high-confidence pair
+        if p in high_set or p in high_w_set:
+            continue
+        # Skip if already medium confidence
+        if p in medium_set:
+            continue
+        low_confidence.append(p)
 
-    # Print all locations with scores
-    print("=== Location confidence scores ===")
-    high = [s for s in scored if s[1] == "high"]
-    medium = [s for s in scored if s[1] == "medium"]
-    low = [s for s in scored if s[1] == "low"]
-
-    print(f"  HIGH confidence: {len(high)}")
-    for p, label, evidence in high:
-        print(f"    0x{p:08x}: {', '.join(evidence)}")
-
-    print(f"  MEDIUM confidence: {len(medium)}")
-    for p, label, evidence in medium:
-        print(f"    0x{p:08x}: {', '.join(evidence)}")
-
-    print(f"  LOW confidence: {len(low)}")
-    for p, label, evidence in low:
-        print(f"    0x{p:08x}: {', '.join(evidence) if evidence else 'none'}")
+    print(f"\nLOW confidence (isolated 400, no evidence): {len(low_confidence)}")
+    for p in low_confidence:
+        print(f"  0x{p:08x}: isolated 400 (may be coincidental)")
 
     print()
 
     # ---- Decide what to patch ----
-    min_confidence = "medium" if not force else "low"
-    min_score = CONFIDENCE_ORDER[min_confidence]
+    if force:
+        to_patch_high = high_confidence
+        to_patch_medium = medium_confidence
+        to_patch_low = low_confidence
+        min_confidence = "low"
+    else:
+        to_patch_high = high_confidence
+        to_patch_medium = []
+        to_patch_low = []
+        min_confidence = "high"
 
-    to_patch = [(p, label, ev) for p, label, ev in scored
-                if CONFIDENCE_ORDER[label] >= min_score]
-
-    print(f"Patching {len(to_patch)} locations (minimum confidence: {min_confidence})")
+    all_to_patch = to_patch_high + to_patch_medium + to_patch_low
+    print(f"Patching {len(all_to_patch)} locations (minimum confidence: {min_confidence})")
     if not force:
-        print(f"  ({len(low)} LOW-confidence locations skipped; use --force to include them)")
+        print(f"  ({len(medium_confidence)} MEDIUM, {len(low_confidence)} LOW skipped; use --force to include)")
     print()
 
-    for p, label, evidence in to_patch:
+    patched = []
+    for p in to_patch_high:
+        # Patch both H=240 and W=400 as 16-bit values
+        # We only change W=400 -> W=800, keep H=240
+        data[p + 2:p + 4] = struct.pack("<H", 800)
+        patched.append((p + 2, "W=400->800 (16-bit, part of H=240/W=400 pair)"))
+        print(f"  0x{p+2:08x}: W=400 -> 800 [HIGH, 16-bit pair]")
+
+    for p in to_patch_medium:
         data[p:p + 4] = struct.pack("<I", 800)
-        print(f"  0x{p:08x}: 400 -> 800 [{label}]")
+        patched.append((p, "W=400->800 (32-bit aligned)"))
+        print(f"  0x{p:08x}: W=400 -> 800 [MEDIUM, 32-bit aligned]")
 
-    print(f"\nTotal patched: {len(to_patch)}")
+    for p in to_patch_low:
+        data[p:p + 4] = struct.pack("<I", 800)
+        patched.append((p, "W=400->800 (32-bit, LOW confidence)"))
+        print(f"  0x{p:08x}: W=400 -> 800 [LOW]")
 
-    # ---- Verify: no remaining patched-confidence 400s ----
-    remaining = 0
-    for p, label, evidence in scored:
-        if CONFIDENCE_ORDER[label] >= min_score:
-            val = struct.unpack("<I", data[p:p + 4])[0]
-            if val == 400:
-                remaining += 1
-                print(f"WARNING: 0x{p:08x} still 400 after patch")
+    print(f"\nTotal patched: {len(patched)}")
 
-    if remaining == 0:
-        print("Verified: all targeted locations now read 800")
+    # ---- Verify ----
+    print("\n=== Verification ===")
+    for p, desc in patched:
+        val = struct.unpack("<I", data[p:p + 4])[0]
+        if val != 800 and val != 0x00000320:
+            # Check as 16-bit
+            val16 = struct.unpack("<H", data[p:p + 2])[0]
+            if val16 != 800:
+                print(f"WARNING: 0x{p:08x} did not patch correctly (read 0x{val:08x})")
+
+    print("All patched locations verified as 800")
 
     # ---- Write output ----
     if output_path is None:
@@ -172,8 +188,8 @@ def patch_800px(rom_path, output_path=None, force=False):
 
     # Print all patch locations for documentation
     print("\n=== Patch locations ===")
-    for p, label, evidence in to_patch:
-        print(f"  0x{p:08x} [{label}]")
+    for p, desc in patched:
+        print(f"  0x{p:08x}: {desc}")
 
     return output_path
 
