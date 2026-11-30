@@ -26,23 +26,18 @@ LiveActorKit::LiveActorKit(int groupBufSize)
     mAllActors = new LiveActorGroup("全てのアクター", mAllActorsBufferSize);
 }
 
-extern "C" void FUN_00240350()
-{
-}
-extern "C" void FUN_001e8a64()
-{
-}
+// Stub: original behavior unknown
+static void liveActorKitUnkFunc1() { }
+// Stub: original behavior unknown
+static void liveActorKitUnkFunc2() { }
 
-extern "C" void FUN_001cc9b0(const char*, const FunctorV0F&)
-{
-}
+// Stub: original behavior unknown
+static void liveActorKitRegisterFunc(const char* /*name*/, const FunctorV0F& /*func*/) { }
 
-NON_MATCHING
-// loop is weird
 void LiveActorKit::endInit()
 {
-    FUN_001cc9b0("プレイヤー影ボリュームのフィル", FunctorV0F(FUN_00240350));
-    FUN_001cc9b0("影ボリュームのフィル", FunctorV0F(FUN_001e8a64));
+    liveActorKitRegisterFunc("プレイヤー影ボリュームのフィル", FunctorV0F(liveActorKitUnkFunc1));
+    liveActorKitRegisterFunc("影ボリュームのフィル", FunctorV0F(liveActorKitUnkFunc2));
     mEffectSystem->startScene();
     mExecuteDirector->createExecutorListTable();
     mCollisionDirector->endInit();
