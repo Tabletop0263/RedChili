@@ -29,8 +29,12 @@ Togezo::Togezo(const sead::SafeString& name)
 {
 }
 
-extern "C" void FUN_0027a1a0(al::LiveActor* actor, const char*); // inits al::Collider->_4
-extern "C" void FUN_0027cf20(al::LiveActor* actor, const al::ActorInitInfo& info, int);
+extern "C" void FUN_0027a1a0(al::LiveActor* actor, const char*) // inits al::Collider->_4
+{
+}
+extern "C" void FUN_0027cf20(al::LiveActor* actor, const al::ActorInitInfo& info, int)
+{
+}
 
 NON_MATCHING
 // inline nop
