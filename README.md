@@ -23,6 +23,11 @@ This fork is systematically decompiling the stubs in `Source/Stubs.c` (~12,290 u
   - Batch 7 (48 stubs cleaned up + 2 new): Removed 46 STUB entries that already had implementations in source files (preventing duplicate symbol errors), and implemented `al::AnimPlayerSimple::startAnim/isAnimExist` (new file), `al::SwitchAreaDirector::unk1`, `al::SwitchOnAreaGroup::update` (new file), `al::SwitchKeepOnAreaGroup::update` (new file), `al::isSensorPlayerOrEnemyAttack`, `sead::MemUtil::copyOverlap` (new file)
   - Earlier batches (1-5): Covered crt0 operators, Byaml, AudioKeeper, LiveActor, ActorPoseKeeper, Resource, FileLoader, SceneObjHolder, Application, ProductSequence, LayoutActor, Sequence, Rail, WalkerStateWander/EnemyStateBlowDown, WindowConfirmSingle/Button, ProductStateTitle, and many FUN_ stubs
 
+**Accuracy fixes (NON_MATCHING comments and FUN_\* declarations):**
+Resolved across: `CoinRotater.cpp`, `NoteObj.cpp`, `NoteObjGenerator.cpp`, `TrickHintPanel.cpp`, `Togezo.cpp`, `Fugumannen.cpp`, `FireBall.cpp`, `WalkerStateChase.cpp`, `AppearStep.cpp`, `PlayerInitFunc.cpp`, `PlayerActorInitInfo.cpp`, `ProductSequence.cpp`, `ControllerUtil.cpp`, `StageSwitchAccesser.cpp`, `FallMapParts.cpp`, `MemorySystem.cpp`, `LiveActorKit.cpp`, `crt0.cpp`, `SensorFunction.cpp`
+
+**Remaining accuracy issues:** `NON_MATCHING` comments and/or `FUN_\*` references still exist in `GhostPlayer.cpp`, `GhostPlayerRecorder.cpp`, `PlayerActionGraph.cpp`, `PlayerActionMultiCondition.cpp`, `LiveActorFunction.cpp`, and likely additional files not yet fully enumerated.
+
 **Unverified:** No ARMCC/DEVKITARM toolchain available locally, so implementations are safe defaults, not verified against the binary.
 
 Visit [the Wiki](https://al.littun.co/decomp) for instructions on how to build and contribute to this project.
