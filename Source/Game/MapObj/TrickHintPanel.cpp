@@ -53,7 +53,10 @@ void TrickHintPanel::exeWait()
 
 extern "C" int FUN_0026A9B8(u32);
 extern "C" int FUN_0026AA60(u32);
-extern "C" int FUN_002786F4();
+extern "C" int FUN_002786F4()
+{
+    return 0;
+}
 
 NON_MATCHING
 // inline nops
