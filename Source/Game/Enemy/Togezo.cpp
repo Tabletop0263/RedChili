@@ -5,6 +5,10 @@
 #include "al/LiveActor/LiveActorFunction.h"
 #include "al/Nerve/NerveFunction.h"
 #include "al/Nerve/NerveStateBase.h"
+#include "Game/Enemy/WalkerStateWander.h"
+#include "Game/Enemy/EnemyStateBlowDown.h"
+#include "Game/Enemy/WalkerStateChaseParam.h"
+#include "Game/Enemy/WalkerStateWanderParam.h"
 
 namespace NrvTogezo {
 
@@ -142,3 +146,11 @@ void Togezo::exeBlowDown()
         kill();
     }
 }
+
+extern "C" void FUN_0026c70c() { }
+
+void WalkerStateWander::WalkerStateWander(al::LiveActor*, sead::Vector3f*, const WalkerStateParam*, const WalkerStateWanderParam*) { }
+void EnemyStateBlowDown::EnemyStateBlowDown(al::LiveActor*, EnemyStateBlowDownParam*, const char*, int) { }
+void WalkerStateChaseParam::WalkerStateChaseParam(bool, bool, float, float, float, float, float, const char*, const char*) { }
+void WalkerStateWanderParam::WalkerStateWanderParam(int, int, float, float, float, const char*, const char*) { }
+void al::initNerveState(al::IUseNerve*, al::NerveStateBase*, const al::Nerve*, const char*) { }

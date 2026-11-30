@@ -23,3 +23,5 @@ void ProductStateTitle::init()
 {
     initNerve(&NrvProductStateTitle::Load);
 }
+
+void ProductStateTitle::exeLoad() { }
