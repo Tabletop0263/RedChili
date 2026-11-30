@@ -163,7 +163,6 @@ STUB(_ZN2al17ActorActionKeeper20tryStartActionNoAnimEPKc)
 
 STUB(_ZN16NoteObjGenerator12exeDisappearEv)
 STUB(_ZN16NoteObjGenerator7exeMoveEv)
-STUB(FUN_001d581c)
 
 STUB(_ZN2al11isOnSwitchAEPNS_15IUseStageSwitchE)
 STUB(_ZN2al9showModelEPNS_9LiveActorE)
