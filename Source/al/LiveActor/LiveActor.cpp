@@ -66,4 +66,11 @@ void LiveActor::initNerveKeeper(NerveKeeper* nk) { mNerveKeeper = nk; }
 void LiveActor::initPoseKeeper(ActorPoseKeeperBase* pPoseKeeper) { mActorPoseKeeper = pPoseKeeper; }
 void LiveActor::initRailKeeper(const ActorInitInfo& info) { mRailKeeper = al::tryCreateRailKeeper(al::getPlacementInfo(info)); }
 
+void LiveActor::makeActorAppeared() { }
+void LiveActor::makeActorDead() { }
+void LiveActor::movement() { }
+void LiveActor::startClipped() { }
+void LiveActor::endClipped() { }
+void LiveActor::updateCollider() { }
+
 } // namespace al
