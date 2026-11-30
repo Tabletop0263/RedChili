@@ -233,12 +233,8 @@ STUB(_ZN21alActorSystemFunction22removeFromExecutorDrawEPN2al9LiveActorE)
 STUB(_ZN2al10hideShadowEPNS_9LiveActorE)
 STUB(_ZN2al11ModelKeeper4hideEv)
 
-STUB(FUN_0027b51c)
-STUB(FUN_0027ee34)
 STUB(_ZN2al10tryGetArg0EPfRKNS_13ActorInitInfoE)
 
-STUB(FUN_0027b704)
-STUB(FUN_0027b768)
 STUB(FUN_002cd428)
 STUB(_ZNK2al4Rail14getTotalLengthEv)
 

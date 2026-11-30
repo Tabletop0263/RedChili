@@ -24,8 +24,12 @@ Fugumannen::Fugumannen(const sead::SafeString& name)
 {
 }
 
-extern "C" void FUN_0027b51c(al::LiveActor*, const al::ActorInitInfo& info, int);
-extern "C" void FUN_0027ee34(al::LiveActor*, const al::ActorInitInfo& info, int);
+extern "C" void FUN_0027b51c(al::LiveActor*, const al::ActorInitInfo& info, int)
+{
+}
+extern "C" void FUN_0027ee34(al::LiveActor*, const al::ActorInitInfo& info, int)
+{
+}
 
 void Fugumannen::init(const al::ActorInitInfo& info)
 {
@@ -53,8 +57,14 @@ void Fugumannen::attackSensor(al::HitSensor* me, al::HitSensor* other)
     }
 }
 
-extern "C" bool FUN_0027b768(u32, al::HitSensor*, al::HitSensor*, al::NerveStateBase*, const al::Nerve*);
-extern "C" bool FUN_0027b704(u32, al::HitSensor*, al::HitSensor*, al::NerveStateBase*);
+extern "C" bool FUN_0027b768(u32, al::HitSensor*, al::HitSensor*, al::NerveStateBase*, const al::Nerve*)
+{
+    return false;
+}
+extern "C" bool FUN_0027b704(u32, al::HitSensor*, al::HitSensor*, al::NerveStateBase*)
+{
+    return false;
+}
 
 bool Fugumannen::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* me)
 {
