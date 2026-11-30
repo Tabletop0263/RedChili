@@ -16,12 +16,12 @@ typedef double f64;
 
 #ifdef __cplusplus
 
-#define nullptr NULL
-
-typedef u32 uintptr_t;
-typedef s32 intptr_t;
-
 #endif
 
+#if !defined(__cplusplus) || __cplusplus < 201103L
+#ifndef static_assert
 #define static_assert(COND, MSG) typedef int __static_assert_balls[(COND) ? 1 : -1]
+#endif
+#endif
+
 #define split(S) __attribute__((section("i." #S))) S
