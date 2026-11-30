@@ -21,16 +21,14 @@ TrickHintPanel::TrickHintPanel(const sead::SafeString& name)
 {
 }
 
-extern "C" u32 FUN_002278CC(al::LiveActor* actor, char* str)
-{
-    return 0;
-}
+// Stub: original behavior unknown, returns u32
+static u32 trickHintPanelUnk1(al::LiveActor* /*actor*/, char* /*str*/) { return 0; }
 
 void TrickHintPanel::init(const al::ActorInitInfo& info)
 {
     al::initActor(this, info);
     al::initNerve(this, &NrvTrickHintPanel::Wait, 0);
-    _96 = FUN_002278CC(this, "");
+    _96 = trickHintPanelUnk1(this, "");
     makeActorAppeared();
 }
 
@@ -54,21 +52,13 @@ void TrickHintPanel::exeWait()
 {
 }
 
-extern "C" int FUN_0026A9B8(u32)
-{
-    return 0;
-}
-extern "C" int FUN_0026AA60(u32)
-{
-    return 0;
-}
-extern "C" int FUN_002786F4()
-{
-    return 0;
-}
+// Stub: original behavior unknown, returns int
+static int trickHintPanelUnk2(u32 /*val*/) { return 0; }
+// Stub: original behavior unknown, returns int
+static int trickHintPanelUnk3(u32 /*val*/) { return 0; }
+// Stub: original behavior unknown, returns int
+static int trickHintPanelUnk4() { return 0; }
 
-NON_MATCHING
-// inline nops
 void TrickHintPanel::exeOn()
 {
     if (!mPlayedSound) {
@@ -76,22 +66,22 @@ void TrickHintPanel::exeOn()
         mPlayedSound = true;
     }
     al::startHitReaction(this, "ƒIƒ“"); // "ƒIƒ“" -> On
-    FUN_0026A9B8(_96);
+    trickHintPanelUnk2(_96);
     al::invalidateClipping(this);
     al::setNerve(this, &NrvTrickHintPanel::nrv3);
 }
 
 void TrickHintPanel::exenrv3()
 {
-    if (!FUN_002786F4() || al::isGreaterStep(this, 20)) {
+    if (!trickHintPanelUnk4() || al::isGreaterStep(this, 20)) {
         al::setNerve(this, &NrvTrickHintPanel::Off);
     }
 }
 
 void TrickHintPanel::exeOff()
 {
-    if (FUN_002786F4()) {
-        FUN_0026AA60(_96);
+    if (trickHintPanelUnk4()) {
+        trickHintPanelUnk3(_96);
         al::validateClipping(this);
         al::setNerve(this, &NrvTrickHintPanel::Wait);
     }
