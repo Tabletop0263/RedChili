@@ -26,7 +26,7 @@ void FireBall::init(const al::ActorInitInfo& info)
 }
 
 void FireBall::attackSensor(al::HitSensor* me, al::HitSensor* other)
-{ // 💀 ?
+{
     if ((!al::isSensorPlayer(other) || !al::sendMsgEnemyAttack(other, me)) && ((((!al::isSensorEnemy(other) || !al::isGreaterEqualStep((IUseNerve*)this, 10)) && (!al::isSensorMapObj(other))) || !al::sendMsg50(other, me))))
         return;
 
@@ -45,8 +45,6 @@ bool FireBall::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* me)
     return false;
 }
 
-NON_MATCHING
-// inline nops
 void FireBall::exeShot()
 {
     if (al::isFirstStep(this))
