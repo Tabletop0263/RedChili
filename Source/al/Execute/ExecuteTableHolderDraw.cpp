@@ -1,4 +1,6 @@
 #include "al/Execute/ExecuteTableHolderDraw.h"
+#include "al/Execute/ExecuteOrder.h"
+#include "al/Functor/FunctorBase.h"
 
 namespace al {
 
@@ -25,5 +27,10 @@ ExecuteTableHolderDraw::ExecuteTableHolderDraw()
     , _4C(0)
 {
 }
+
+void ExecuteTableHolderDraw::init(const char*, const ExecuteOrder*, int) { }
+void ExecuteTableHolderDraw::createExecutorListTable() { }
+void ExecuteTableHolderDraw::tryRegisterUser(IUseExecutor*, const char*) { }
+void ExecuteTableHolderDraw::tryRegisterFunctor(const FunctorBase&, const char*) { }
 
 } // namespace al

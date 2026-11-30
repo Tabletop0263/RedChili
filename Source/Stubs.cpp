@@ -23,7 +23,6 @@ STUB(_ZTVN10__cxxabiv120__si_class_type_infoE)
 #undef nullptr
 
 #include "al/Execute/ExecuteTableHolderUpdate.h"
-#include "al/Execute/ExecuteTableHolderDraw.h"
 #include "al/Execute/ExecuteRequestKeeper.h"
 #include "al/HitSensor/SensorHitGroup.h"
 #include "al/Effect/EffectKeeper.h"
@@ -75,11 +74,6 @@ void ExecuteTableHolderUpdate::init(const ExecuteOrder*, int) { }
 void ExecuteTableHolderUpdate::createExecutorListTable() { }
 void ExecuteTableHolderUpdate::tryRegisterUser(IUseExecutor*, const char*) { }
 void ExecuteTableHolderUpdate::tryRegisterFunctor(const FunctorBase&, const char*) { }
-
-void ExecuteTableHolderDraw::init(const char*, const ExecuteOrder*, int) { }
-void ExecuteTableHolderDraw::createExecutorListTable() { }
-void ExecuteTableHolderDraw::tryRegisterUser(IUseExecutor*, const char*) { }
-void ExecuteTableHolderDraw::tryRegisterFunctor(const FunctorBase&, const char*) { }
 
 ExecuteRequestKeeper::ExecuteRequestKeeper(unsigned long) { }
 void ExecuteRequestKeeper::request(LiveActor*, int) { }
