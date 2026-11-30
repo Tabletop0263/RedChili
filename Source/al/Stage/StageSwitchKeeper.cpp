@@ -17,4 +17,19 @@ StageSwitchAccesser* StageSwitchKeeper::getStageSwitchAccesser(int type)
     return &mSwitches[type];
 }
 
+void initStageSwitchAppear(IUseStageSwitch* p, const ActorInitInfo& info)
+{
+    if (p->getStageSwitchKeeper())
+        p->getStageSwitchKeeper()->getStageSwitchAccesser(0);
+}
+
+void initStageSwitchKill(IUseStageSwitch* p, const ActorInitInfo& info)
+{
+}
+
+bool isOnSwitchA(IUseStageSwitch* p)
+{
+    return false;
+}
+
 } // namespace al

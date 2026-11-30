@@ -126,8 +126,6 @@ STUB(_ZN17ProductStateTitle7exeLoadEv)
 
 STUB(_ZN4sead13ControllerMgr9sInstanceE)
 
-STUB(_ZN2al21initStageSwitchAppearEPNS_15IUseStageSwitchERKNS_13ActorInitInfoE)
-STUB(_ZN2al24trySyncStageSwitchAppearEPNS_9LiveActorE)
 
 STUB(_ZN2al39initActorWithArchiveNameNoPlacementInfoEPNS_9LiveActorERKNS_13ActorInitInfoERKN4sead14SafeStringBaseIcEEPKc)
 STUB(FUN_0026c70c)
@@ -145,7 +143,6 @@ STUB(_ZN2al17ActorActionKeeper20tryStartActionNoAnimEPKc)
 STUB(_ZN16NoteObjGenerator12exeDisappearEv)
 STUB(_ZN16NoteObjGenerator7exeMoveEv)
 
-STUB(_ZN2al11isOnSwitchAEPNS_15IUseStageSwitchE)
 STUB(_ZN2al9showModelEPNS_9LiveActorE)
 
 STUB(_ZN16WalkerStateChase8exeStartEv)
@@ -207,8 +204,6 @@ STUB(_ZN2al9isInStackEPKv)
 
 STUB(_ZN4sead7ExpHeap6createEjRKNS_14SafeStringBaseIcEEPNS_4HeapENS5_13HeapDirectionEb)
 
-STUB(_ZN2al22trySyncStageSwitchKillEPNS_9LiveActorE)
-STUB(_ZN2al19initStageSwitchKillEPNS_15IUseStageSwitchERKNS_13ActorInitInfoE)
 
 STUB(_ZN2al14getJointMtxPtrEPNS_11ModelKeeperEPKc)
 
@@ -248,7 +243,6 @@ STUB(_ZN4sead7MemUtil11copyOverlapEPvPKvj)
 
 STUB(_ZN2al19StageResourceKeeper19initAndLoadResourceEPKciPN4sead4HeapE)
 
-STUB(_ZN2al25listenStageSwitchOnAppearEPNS_15IUseStageSwitchERKNS_11FunctorBaseES4_)
 STUB(_ZN2al20ExecuteRequestKeeper7requestEPNS_9LiveActorEi)
 STUB(_ZN2al9HitSensor6updateEv)
 
