@@ -166,4 +166,8 @@ void calcFrontDir(sead::Vector3f* out, const LiveActor* actor)
     out->z = baseMtx.m[2][2];
 }
 
+void ActorPoseKeeperBase::copyPose(const ActorPoseKeeperBase* from)
+{
+}
+
 } // namespace al
