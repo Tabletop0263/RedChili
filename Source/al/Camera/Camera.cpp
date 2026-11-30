@@ -46,4 +46,9 @@ void Camera::v5() { }
 void Camera::calc() { }
 void Camera::v7() { }
 
+const sead::Vector3f* getCameraPos()
+{
+    return nullptr;
+}
+
 } // namespace al

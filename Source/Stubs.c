@@ -74,13 +74,6 @@ STUB(_ZN4sead22BufferedSafeStringBaseIcE7formatVEPKcSt9__va_list)
 
 STUB(_ZN2al10FileLoader11loadArchiveERKN4sead14SafeStringBaseIcEEPNS1_10FileDeviceE)
 
-STUB(nninitRegion)
-STUB(nninitLocale)
-STUB(nninitSystem)
-STUB(nninitStartUp)
-STUB(nninitCallStaticInitializers)
-STUB(nninitSetup)
-
 STUB(_ZN2nn3srv6detail7Service16GetServiceHandleEPNS_6HandleEPKcij)
 
 STUB(FUN_0010073c)
@@ -135,10 +128,7 @@ STUB(_ZN19WindowConfirmButtonC1EPKcRKN2al14LayoutInitInfoE)
 STUB(_ZN17ProductStateTitle7exeLoadEv)
 
 STUB(_ZN4sead13ControllerMgr9sInstanceE)
-STUB(_ZN2al12isPadReleaseEii)
-STUB(_ZN2al9isPadHoldEii)
 
-STUB(_ZN2al12getCameraPosEv)
 STUB(_ZN2al21initStageSwitchAppearEPNS_15IUseStageSwitchERKNS_13ActorInitInfoE)
 STUB(_ZN2al24trySyncStageSwitchAppearEPNS_9LiveActorE)
 

@@ -1,12 +1,26 @@
 #include <nn/svc/svc_Api.h>
 
-extern "C" void nninitRegion();
-extern "C" void nninitLocale();
-extern "C" void nninitSystem();
-extern "C" void nninitStartUp();
-extern "C" __weak void __cpp_initialize_aeabi_();
-extern "C" void nninitCallStaticInitializers();
-extern "C" void nninitSetup();
+extern "C" void nninitRegion()
+{
+}
+extern "C" void nninitLocale()
+{
+}
+extern "C" void nninitSystem()
+{
+}
+extern "C" void nninitStartUp()
+{
+}
+extern "C" __weak void __cpp_initialize_aeabi_()
+{
+}
+extern "C" void nninitCallStaticInitializers()
+{
+}
+extern "C" void nninitSetup()
+{
+}
 extern "C" void nnMain();
 
 // clang-format off

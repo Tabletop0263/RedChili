@@ -10,6 +10,16 @@ extern "C" const u32* FUN_0024edd8()
     return nullptr;
 }
 
+extern "C" bool isPadRelease(int port, int mask)
+{
+    return false;
+}
+
+extern "C" bool isPadHold(int port, int mask)
+{
+    return false;
+}
+
 bool isPadTrigger(int port, int mask)
 { // likely a fakematch
     int masktemp = mask;
