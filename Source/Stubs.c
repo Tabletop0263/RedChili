@@ -102,8 +102,6 @@ STUB(_ZN2al11startActionEPNS_9LiveActorEPKc)
 STUB(_ZN2al11isActionEndEPKNS_9LiveActorE)
 
 
-STUB(FUN_00259758)
-
 STUB(_ZN2al8SequenceC1EPKc)
 STUB(_ZN2al8Sequence4unk6Ev)
 STUB(_ZN2al8Sequence6updateEv)

@@ -57,7 +57,10 @@ extern "C" bool FUN_00272a9c()
 {
     return false;
 }
-extern "C" bool FUN_00259758(al::LiveActor*, const sead::Vector3f&, const WalkerStateParam*);
+extern "C" bool FUN_00259758(al::LiveActor*, const sead::Vector3f&, const WalkerStateParam*)
+{
+    return false;
+}
 
 void Togezo::exeWander()
 {
