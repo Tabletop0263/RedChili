@@ -54,7 +54,6 @@ STUB(_ZN2al15IUseAudioKeeper2v4Ev)
 STUB(_ZN2al15IUseAudioKeeper2v5Ev)
 
 STUB(_ZN4sead22BufferedSafeStringBaseIcE6formatEPKcz)
-STUB(FUN_002911e8)
 
 STUB(_ZN2al19ActorPoseKeeperBase2v1Ev)
 STUB(_ZN2al19ActorPoseKeeperTFSV16updatePoseRotateERKN4sead7Vector3IfEE)

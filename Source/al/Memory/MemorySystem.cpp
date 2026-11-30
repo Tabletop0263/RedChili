@@ -1,4 +1,5 @@
 #include "al/Memory/MemorySystem.h"
+#include <sead/heap/seadFrameHeap.h>
 #include "al/Resource/Resource.h"
 #include "al/System/Byaml/ByamlIter.h"
 #include "al/System/SystemKit.h"
@@ -11,7 +12,10 @@ void MemorySystem::createSequenceHeap()
     mSequenceHeap = sead::ExpHeap::create(0, "SequenceHeap", nullptr, sead::ExpHeap::cHeapDirection_Forward, false);
 }
 
-extern "C" void FUN_002911e8(sead::FrameHeap** out, u32 heapSize, const char* name, u8, int); // creates FrameHeap(?)
+extern "C" void FUN_002911e8(sead::FrameHeap** out, u32 heapSize, const char* name, u8, int) // creates FrameHeap(?)
+{
+    *out = nullptr;
+}
 
 NON_MATCHING
 // WIP
