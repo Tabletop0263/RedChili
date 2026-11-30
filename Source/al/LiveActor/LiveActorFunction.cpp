@@ -187,4 +187,14 @@ void initNerveAction(LiveActor* actor, const char* name, alNerveFunction::NerveA
     startNerveAction(actor, name);
 }
 
+bool tryGetArg0(int* out, const ByamlIter* iter)
+{
+    return false;
+}
+
+bool tryGetArg0(float* out, const ByamlIter* iter)
+{
+    return false;
+}
+
 } // namespace al

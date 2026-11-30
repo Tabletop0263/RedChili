@@ -147,7 +147,6 @@ STUB(_ZN2al10FileLoaderC1Ei)
 STUB(_ZNK2al9AreaShape12calcLocalPosEPN4sead7Vector3IfEERKS3_)
 STUB(_ZN2al7AreaObj4initERKNS_12AreaInitInfoE)
 
-STUB(_ZN2al10tryGetArg0EPiRKNS_9ByamlIterE)
 STUB(_ZN2al17initMapPartsActorEPNS_9LiveActorERKNS_13ActorInitInfoE)
 STUB(_ZN2al14tryStartActionEPNS_9LiveActorEPKc)
 
