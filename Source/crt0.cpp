@@ -3,6 +3,8 @@
 #include <sead/heap/seadHeap.h>
 #include <sead/heap/seadDisposer.h>
 #include <nn/srv/detail/srv_Service.h>
+#include <sead/prim/seadSafeString.h>
+#include <cstdarg>
 
 extern "C" void nninitRegion()
 {
@@ -49,6 +51,16 @@ Result Service::GetServiceHandle(Handle* out, const char* service, s32, u32) { r
 
 extern "C" bool LMSi_MemCmp(const void* a, const void* b, int size) { return false; }
 extern "C" bool LMSi_AnalyzeMessageBinary(const void* data, int size) { return false; }
+
+extern "C" void FUN_0010073c() { }
+
+void nn::ndm::SuspendScheduler(bool) { }
+
+template <typename T>
+void sead::BufferedSafeStringBase<T>::format(const char*, ...) { }
+
+template <typename T>
+void sead::BufferedSafeStringBase<T>::formatV(const char*, std::__va_list) { }
 
 // clang-format off
 extern "C" __asm void __ctr_start()   
