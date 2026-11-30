@@ -26,10 +26,16 @@ LiveActorKit::LiveActorKit(int groupBufSize)
     mAllActors = new LiveActorGroup("全てのアクター", mAllActorsBufferSize);
 }
 
-extern "C" void FUN_00240350();
-extern "C" void FUN_001e8a64();
+extern "C" void FUN_00240350()
+{
+}
+extern "C" void FUN_001e8a64()
+{
+}
 
-extern "C" void FUN_001cc9b0(const char*, const FunctorV0F&);
+extern "C" void FUN_001cc9b0(const char*, const FunctorV0F&)
+{
+}
 
 NON_MATCHING
 // loop is weird
