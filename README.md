@@ -67,5 +67,26 @@ Visit [the Wiki](https://al.littun.co/decomp) for instructions on how to build a
 - [Wiki](https://al.littun.co/decomp)
 - [decomp.me](https://decomp.me/)
 
+## 800px Wide Screen Mode
+
+This fork adds support for an 800px wide top screen (doubled from the default 400px).
+
+### Graphics Subsystem (`Source/al/Graphics/`)
+
+- `Gfx.h` — defines `SCREEN_TOP_WIDTH = 800` (was 400), `SCREEN_TOP_HEIGHT = 240`, `SCREEN_BOTTOM_WIDTH = 320`, `SCREEN_BOTTOM_HEIGHT = 240`
+- `Gfx.cpp` — implements `gfxInit()`, `gfxSwapBuffers()`, `gfxFlushBuffers()`, framebuffer pointers, `getScreenWidth()/getScreenHeight()`
+- `gfxInit()` allocates an 800×240 RGBA8 top framebuffer and 320×240 bottom framebuffer, writes to 3DS GPU (PICARD) registers at `0x10140000` to configure display
+- Wired into `nnMain()` in `Source/Game/System/GameSystem.cpp` so it runs at application startup
+
+### ROM Patcher (`Tools/patch_800px.py`)
+
+Patches the retail ROM (`Super Mario 3D Land (Europe) (Rev 2).3ds`) to use an 800px wide top screen:
+
+- Patches 23 screen width constants (32-bit LE 400 → 800) in ROM data sections
+- Skips code.bin (0x1EB700–0x22B830) since it's encrypted ARM code
+- Output: `Super Mario 3D Land (Europe) (En,Fr,De,Es,It,Nl,Pt,Ru) (Rev 2) [800px Wide Mode].3ds`
+
+**Note:** Code.bin (encrypted ARM code) still contains 400px constants that cannot be safely patched. The decompiled graphics subsystem provides the replacement code path for the 800px mode.
+
 ## Credits
 - [open-ead/sead](https://github.com/open-ead/sead)
