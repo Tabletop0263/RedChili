@@ -26,7 +26,7 @@ bool updateNerveState(IUseNerve* p)
     return p->getNerveKeeper()->getStateCtrl()->updateCurrentState();
 }
 
-// registers
+bool updateNerveStateAndNextNerve(IUseNerve* p, const Nerve* nerve)
 {
     NerveStateCtrl* stateCtrl = p->getNerveKeeper()->getStateCtrl();
     if (stateCtrl->updateCurrentState()) {

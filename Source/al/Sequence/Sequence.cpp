@@ -22,7 +22,7 @@ bool Sequence::isDisposable() const { return true; }
 bool Sequence::unk4() { return false; }
 int Sequence::unk5() { return unk6() ^ 1; }
 
-Sequence::Sequence(const char* name) { }
+Sequence::Sequence(const char* name) : NerveExecutor(name) { }
 void Sequence::update() { }
 int Sequence::unk6() { return 0; }
 

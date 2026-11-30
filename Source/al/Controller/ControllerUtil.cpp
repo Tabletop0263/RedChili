@@ -11,12 +11,12 @@ const u32* getPadMaskPtr()
     return nullptr;
 }
 
-extern "C" bool isPadRelease(int port, int mask)
+bool isPadRelease(int port, int mask)
 {
     return false;
 }
 
-extern "C" bool isPadHold(int port, int mask)
+bool isPadHold(int port, int mask)
 {
     return false;
 }

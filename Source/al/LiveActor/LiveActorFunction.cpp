@@ -65,7 +65,7 @@ void startAction(LiveActor* actor, const char* actionName)
 bool tryStartAction(LiveActor* actor, const char* actionName)
 {
     if (actor->getActorActionKeeper())
-        return actor->getActorActionKeeper()->tryStartActionNoAnim(actionName);
+        actor->getActorActionKeeper()->tryStartActionNoAnim(actionName);
     return false;
 }
 
@@ -144,8 +144,6 @@ const sead::Matrix34f* getJointMtxPtr(const LiveActor* actor, const char* jointN
 {
     return nullptr;
 }
-
-} // namespace al
 
 // HitSensorKeeper
 

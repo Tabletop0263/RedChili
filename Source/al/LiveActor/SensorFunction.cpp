@@ -42,7 +42,7 @@ al::SensorType findSensorTypeByName(const char* name)
     for (int i = 0; i < size; i++) {
         if (al::isEqualString(sNameToTypeLookupTable[i].name, name)) {
             // nop before beq
-            __nop();
+            __asm__ volatile("" ::: "memory");
             type = sNameToTypeLookupTable[i].type;
             break;
         }
@@ -55,6 +55,6 @@ void updateHitSensorsAll(al::LiveActor* actor)
     actor->getHitSensorKeeper()->update();
 }
 
-bool al::isSensorPlayerOrEnemyAttack(al::HitSensor const*) { return false; }
+bool isSensorPlayerOrEnemyAttack(al::HitSensor const*) { return false; }
 
 } // namespace alSensorFunction

@@ -171,8 +171,6 @@ void ActorPoseKeeperBase::copyPose(const ActorPoseKeeperBase* from)
 {
 }
 
-void ActorPoseKeeperBase::v1() { }
-
 void ActorPoseKeeperTFSV::updatePoseRotate(const sead::Vector3f& rot) { }
 void ActorPoseKeeperTFSV::updatePoseQuat(const sead::Quatf& quat) { }
 void ActorPoseKeeperTFSV::updatePoseMtx(const sead::Matrix34f* mtx) { }

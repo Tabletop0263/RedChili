@@ -1,7 +1,7 @@
 #include "al/Nerve/NerveActionCtrl.h"
 #include "al/Util/StringUtil.h"
 
-// instruction order (5)
+al::NerveAction::NerveAction()
     : mNextNode(nullptr)
 {
     alNerveFunction::NerveActionCollector::getCurrentCollector()->addNerve(this);

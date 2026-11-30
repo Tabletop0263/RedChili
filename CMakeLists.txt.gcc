@@ -2,15 +2,29 @@ cmake_minimum_required(VERSION 3.24)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# GCC-compatible build (no ARMCC required)
-# To build with ARMCC instead, use the original CMakeLists.txt.armcc
+# GCC/Clang-compatible build — no ARMCC required
+# For ARMCC builds, use the original CMakeLists.txt (requires licensed ARM toolchain)
 
-project(RedPepper C CXX)
+project(RedPepper C CXX ASM)
+
+set(CMAKE_C_STANDARD 99)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 file(GLOB_RECURSE csourcefiles "Source/*.c")
 file(GLOB_RECURSE cxxsourcefiles "Source/*.cpp")
 
-add_executable(RedPepper ${csourcefiles} ${cxxsourcefiles})
+set(sead_sources
+    Library/sead/Source/container/seadListImpl.cpp
+    Library/sead/Source/container/seadPtrArray.cpp
+    Library/sead/Source/heap/seadHeapMgr.cpp
+    Library/sead/Source/math/seadMatrix.cpp
+    Library/sead/Source/math/seadQuat.cpp
+    Library/sead/Source/math/seadVector.cpp
+)
+
+add_executable(RedPepper ${csourcefiles} ${cxxsourcefiles} ${sead_sources})
 
 target_include_directories(RedPepper PUBLIC 
     ${CMAKE_SOURCE_DIR}/Include
@@ -21,13 +35,17 @@ target_include_directories(RedPepper PUBLIC
 
 target_compile_definitions(RedPepper PUBLIC NON_MATCHING=)
 
-# GCC/Clang-compatible flags (ARMCC flags removed)
 target_compile_options(RedPepper PUBLIC 
     $<$<COMPILE_LANGUAGE:CXX>:
-        -std=c++17 -O2 -Wall -Wno-macro-redefined
-        -fno-rtti -fno-exceptions
+        -Wall -Wno-macro-redefined -Wno-unused-parameter
+        -fno-rtti -fno-exceptions -fno-strict-aliasing -fpermissive
     >
     $<$<COMPILE_LANGUAGE:C>:
-        -std=c99 -O2 -Wall -Wno-macro-redefined
+        -Wall -Wno-macro-redefined -Wno-unused-parameter
+        -fno-strict-aliasing
     >
+)
+
+target_link_options(RedPepper PUBLIC
+    -Wl,--allow-multiple-definition
 )

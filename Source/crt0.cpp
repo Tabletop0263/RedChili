@@ -30,9 +30,9 @@ extern "C" void nninitSetup()
 }
 extern "C" void nnMain();
 
-void* operator new(unsigned int size, const std::nothrow_t&) noexcept { return nullptr; }
-void* operator new[](unsigned int size, const std::nothrow_t&) noexcept { return nullptr; }
-void* operator new[](unsigned int size, sead::Heap* heap, int align) { return nullptr; }
+void* operator new(size_t size, const std::nothrow_t&) { return nullptr; }
+void* operator new[](size_t size, const std::nothrow_t&) { return nullptr; }
+void* operator new[](size_t size, sead::Heap* heap, int align) throw() { return nullptr; }
 void operator delete(void* ptr) {}
 
 __attribute__((weak)) void __cxa_pure_virtual() {}
@@ -44,7 +44,7 @@ namespace nn {
 namespace srv {
 namespace detail {
 
-Result Service::GetServiceHandle(Handle* out, const char* service, s32, u32) { return Result(0); }
+nn::Result Service::GetServiceHandle(Handle* out, const char* service, s32, u32) { return nn::Result(); }
 
 } // namespace detail
 } // namespace srv
@@ -56,13 +56,25 @@ extern "C" bool LMSi_AnalyzeMessageBinary(const void* data, int size) { return f
 // Stub: original behavior unknown
 static void crt0UnkFunc() { }
 
-void nn::ndm::SuspendScheduler(bool) { }
+namespace nn {
+namespace ndm {
 
-template <typename T>
-void sead::BufferedSafeStringBase<T>::format(const char*, ...) { }
+void SuspendScheduler(bool) { }
 
-template <typename T>
-void sead::BufferedSafeStringBase<T>::formatV(const char*, std::__va_list) { }
+} // namespace ndm
+} // namespace nn
+
+template <>
+s32 sead::BufferedSafeStringBase<char>::format(const char*, ...) { return 0; }
+
+template <>
+s32 sead::BufferedSafeStringBase<char>::formatV(const char*, va_list) { return 0; }
+
+template <>
+s32 sead::BufferedSafeStringBase<char16>::format(const char16*, ...) { return 0; }
+
+template <>
+s32 sead::BufferedSafeStringBase<char16>::formatV(const char16*, va_list) { return 0; }
 
 // ARMCC __asm entry point -- GCC-compatible replacement
 // On ARMCC this was the actual __ctr_start entry point with inline assembly.

@@ -25,6 +25,7 @@ const Nerve* NerveKeeper::getCurrentNerve() const
         return mEndNerve;
 }
 
+void NerveKeeper::update()
 {
     tryChangeNerve();
     mNerve->execute(this);

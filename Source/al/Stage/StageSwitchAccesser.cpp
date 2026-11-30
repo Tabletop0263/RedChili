@@ -2,6 +2,8 @@
 
 namespace al {
 
+int StageSwitchAccesser::getSwitchIdPlusOne() const { return (mId >> 0x1f) + 1; }
+
 StageSwitchAccesser::StageSwitchAccesser()
     : mId(-1)
     , mType(0)
@@ -20,6 +22,5 @@ int StageSwitchAccesser::initWithPlacementInfo(StageSwitchType type1, const Plac
 }
 
 bool StageSwitchAccesser::isTypeKillDeadOn() const { return mType == StageSwitchType_Kill || mType == StageSwitchType_DeadOn; }
-int StageSwitchAccesser::getSwitchIdPlusOne() const { return (mId >> 0x1f) + 1; }
 
 } // namespace al

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 #define NULL 0
 
 typedef signed char s8;
@@ -15,6 +17,9 @@ typedef float f32;
 typedef double f64;
 
 #ifdef __cplusplus
+
+typedef std::uintptr_t uintptr_t;
+typedef std::intptr_t intptr_t;
 
 #endif
 

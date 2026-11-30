@@ -42,15 +42,15 @@ static void togezoInitState(al::LiveActor* /*actor*/, const al::ActorInitInfo& /
 void Togezo::init(const al::ActorInitInfo& info)
 {
     al::initActorWithArchiveName(this, info, "Togezo");
-    togezoInitCollider(this, "à⁄ìÆêßå¿");
+    togezoInitCollider(this, "ÔøΩ⁄ìÔøΩÔøΩÔøΩÔøΩÔøΩ");
     togezoInitState(this, info, 1);
     al::initNerve(this, &NrvTogezo::Wander, 3);
     mWanderState = new WalkerStateWander(this, al::getFrontPtr(this), &sTogezoWalkerStateParam, &sTogezoWalkerStateWanderParam);
     mChaseState = new WalkerStateChase(this, al::getFrontPtr(this), &sTogezoWalkerStateParam, &sTogezoWalkerStateChaseParam, false);
     mBlowDownState = new EnemyStateBlowDown(this, nullptr, nullptr, 0);
-    al::initNerveState(this, mWanderState, &NrvTogezo::Wander, "[State] úpúj");
-    al::initNerveState(this, mChaseState, &NrvTogezo::Chase, "[State] í«Ç¢Ç©ÇØ");
-    al::initNerveState(this, mBlowDownState, &NrvTogezo::BlowDown, "[State] êÅÇ¡îÚÇ—éÄ");
+    al::initNerveState(this, mWanderState, &NrvTogezo::Wander, "[State] ÔøΩpÔøΩj");
+    al::initNerveState(this, mChaseState, &NrvTogezo::Chase, "[State] ÔøΩ«ÇÔøΩÔøΩÔøΩÔøΩÔøΩ");
+    al::initNerveState(this, mBlowDownState, &NrvTogezo::BlowDown, "[State] ÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩ—éÔøΩ");
     makeActorAppeared();
 }
 
@@ -136,8 +136,10 @@ void Togezo::exeBlowDown()
 // Stub: original behavior unknown
 static void togezoUnkFunc() { }
 
-void WalkerStateWander::WalkerStateWander(al::LiveActor*, sead::Vector3f*, const WalkerStateParam*, const WalkerStateWanderParam*) { }
-void EnemyStateBlowDown::EnemyStateBlowDown(al::LiveActor*, EnemyStateBlowDownParam*, const char*, int) { }
-void WalkerStateChaseParam::WalkerStateChaseParam(bool, bool, float, float, float, float, float, const char*, const char*) { }
-void WalkerStateWanderParam::WalkerStateWanderParam(int, int, float, float, float, const char*, const char*) { }
+WalkerStateWander::WalkerStateWander(al::LiveActor*, sead::Vector3f*, const WalkerStateParam*, const WalkerStateWanderParam*)
+    : al::ActorStateBase("WalkerStateWander", nullptr) { }
+EnemyStateBlowDown::EnemyStateBlowDown(al::LiveActor*, EnemyStateBlowDownParam*, const char*, int)
+    : al::ActorStateBase("EnemyStateBlowDown", nullptr) { }
+WalkerStateChaseParam::WalkerStateChaseParam(bool, bool, float, float, float, float, float, const char*, const char*) { }
+WalkerStateWanderParam::WalkerStateWanderParam(int, int, float, float, float, const char*, const char*) { }
 void al::initNerveState(al::IUseNerve*, al::NerveStateBase*, const al::Nerve*, const char*) { }

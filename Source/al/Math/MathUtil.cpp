@@ -1,5 +1,8 @@
 #include "al/Math/MathUtil.h"
 
+#include <sead/math/seadMatrix.h>
+#include <sead/math/seadVector.h>
+
 namespace al {
 
 bool isNearZero(float value, float range)

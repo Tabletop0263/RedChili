@@ -2,16 +2,18 @@
 
 SEAD_SINGLETON_DISPOSER_IMPL(Application)
 
-Application* al::getApplication()
+namespace al {
+
+Application* getApplication()
 {
     return Application::instance();
 }
 
+} // namespace al
+
 void Application::init() { }
 void Application::run() { }
 RootTask* Application::getRootTask() const { return nullptr; }
-
-} // namespace al
 
 namespace ApplicationFunction {
 

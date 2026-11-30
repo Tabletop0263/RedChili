@@ -50,7 +50,7 @@ void NoteObj::init(const al::ActorInitInfo& info)
 
 void NoteObj::initAfterPlacement() { }
 
-unsigned int NoteObj::receiveMsg(unsigned int, al::HitSensor*, al::HitSensor*) { return 0; }
+bool NoteObj::receiveMsg(unsigned int, al::HitSensor*, al::HitSensor*) { return false; }
 
 void NoteObj::control()
 {
