@@ -96,7 +96,6 @@ STUB(_ZN21WalkerStateChaseParamC1EbbfffffPKcS1_)
 STUB(_ZN22WalkerStateWanderParamC1EiifffPKcS1_)
 STUB(_ZN2al14initNerveStateEPNS_9IUseNerveEPNS_14NerveStateBaseEPKNS_5NerveEPKc)
 
-STUB(FUN_00258774)
 STUB(_ZN2al11startActionEPNS_9LiveActorEPKc)
 STUB(_ZN2al11isActionEndEPKNS_9LiveActorE)
 

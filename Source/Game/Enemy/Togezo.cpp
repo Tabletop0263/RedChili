@@ -73,7 +73,9 @@ extern "C" bool FUN_00262988(al::LiveActor*, sead::Vector3f* out, const sead::Ve
 {
     return false;
 }
-extern "C" void FUN_00258774(Togezo*, const WalkerStateParam*);
+extern "C" void FUN_00258774(Togezo*, const WalkerStateParam*)
+{
+}
 
 NON_MATCHING // inline nops
     void
