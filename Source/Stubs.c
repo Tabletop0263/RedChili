@@ -6,20 +6,6 @@
         __nop();                                           \
     } // filled with nops so linker doesnt nop out bl calls to stub functions
 
-STUB(_ZnajRKSt9nothrow_t)
-STUB(_ZnwjRKSt9nothrow_t)
-STUB(_ZdlPv)
-
-STUB(__cxa_pure_virtual)
-
-STUB(_ZN16alByamlLocalUtil11verifiByamlEPKh)
-STUB(_ZNK2al13ByamlHashIter12getDataByKeyEPNS_9ByamlDataEi)
-STUB(_ZNK2al9ByamlIter10isExistKeyEPKc)
-STUB(_ZNK2al9ByamlIter17tryGetIterByIndexEPS0_i)
-STUB(_ZNK2al9ByamlIter15tryGetIterByKeyEPS0_PKc)
-STUB(_ZNK2al9ByamlIter17tryGetStringByKeyEPPKcS2_)
-
-STUB(_ZnajPN4sead4HeapEi)
 STUB(_ZN4sead9IDisposerD1Ev)
 STUB(_ZN4sead9IDisposerC1EPNS_4HeapENS0_14HeapNullOptionE)
 
@@ -28,41 +14,13 @@ STUB(_ZNK2al8Resource7getBymlERKN4sead14SafeStringBaseIcEE)
 
 STUB(_ZN15SceneObjFactory20createSceneObjHolderEv)
 
-STUB(_ZN2al11AudioKeeper6updateEv)
-
 STUB(LMSi_MemCmp)
 STUB(LMSi_AnalyzeMessageBinary)
-
-STUB(_ZNK2al9LiveActor10getBaseMtxEv)
-STUB(_ZN2al9LiveActor17calcAndSetBaseMtxEv)
-STUB(_ZN2al9LiveActor3v22Ev)
-STUB(_ZN2al9LiveActor3v23Ev)
 
 STUB(_ZTVN10__cxxabiv117__class_type_infoE) // why
 STUB(_ZTVN10__cxxabiv120__si_class_type_infoE)
 
-
-STUB(_ZN2al15IUseAudioKeeper2v1Ev)
-STUB(_ZN2al15IUseAudioKeeper2v2Ev)
-STUB(_ZN2al15IUseAudioKeeper2v4Ev)
-STUB(_ZN2al15IUseAudioKeeper2v5Ev)
-
 STUB(_ZN4sead22BufferedSafeStringBaseIcE6formatEPKcz)
-
-STUB(_ZN2al19ActorPoseKeeperBase2v1Ev)
-STUB(_ZN2al19ActorPoseKeeperTFSV16updatePoseRotateERKN4sead7Vector3IfEE)
-STUB(_ZN2al19ActorPoseKeeperTFSV14updatePoseQuatERKN4sead4QuatIfEE)
-STUB(_ZN2al19ActorPoseKeeperTFSV13updatePoseMtxEPKN4sead8Matrix34IfEE)
-STUB(_ZN2al19ActorPoseKeeperTFSV11calcBaseMtxEPN4sead8Matrix34IfEE)
-STUB(_ZN2al20ActorPoseKeeperTFGSV11calcBaseMtxEPN4sead8Matrix34IfEE)
-STUB(_ZN2al19ActorPoseKeeperTQSV16updatePoseRotateERKN4sead7Vector3IfEE)
-STUB(_ZN2al19ActorPoseKeeperTQSV14updatePoseQuatERKN4sead4QuatIfEE)
-STUB(_ZN2al19ActorPoseKeeperTQSV13updatePoseMtxEPKN4sead8Matrix34IfEE)
-STUB(_ZN2al19ActorPoseKeeperTQSV11calcBaseMtxEPN4sead8Matrix34IfEE)
-STUB(_ZN2al19ActorPoseKeeperTRSV16updatePoseRotateERKN4sead7Vector3IfEE)
-STUB(_ZN2al19ActorPoseKeeperTRSV14updatePoseQuatERKN4sead4QuatIfEE)
-STUB(_ZN2al19ActorPoseKeeperTRSV13updatePoseMtxEPKN4sead8Matrix34IfEE)
-STUB(_ZN2al19ActorPoseKeeperTRSV11calcBaseMtxEPN4sead8Matrix34IfEE)
 
 STUB(_ZN4sead22BufferedSafeStringBaseIcE7formatVEPKcSt9__va_list)
 
@@ -83,7 +41,6 @@ STUB(_ZN21WalkerStateChaseParamC1EbbfffffPKcS1_)
 STUB(_ZN22WalkerStateWanderParamC1EiifffPKcS1_)
 STUB(_ZN2al14initNerveStateEPNS_9IUseNerveEPNS_14NerveStateBaseEPKNS_5NerveEPKc)
 
-
 STUB(_ZN2al8SequenceC1EPKc)
 STUB(_ZN2al8Sequence4unk6Ev)
 STUB(_ZN2al8Sequence6updateEv)
@@ -98,7 +55,6 @@ STUB(_ZN22ProductStageStartParam6getUnkEv)
 STUB(_ZN22ProductStageStartParam7getUnk2Ev)
 STUB(_ZN22ProductStageStartParam7getUnk3Ev)
 STUB(_ZN22ProductStageStartParam7getUnk4Ev)
-
 
 STUB(_ZN15ProductSequence13exeMysteryBoxEv)
 STUB(_ZN15ProductSequence15exeCourseSelectEv)
@@ -120,7 +76,6 @@ STUB(_ZN17ProductStateTitle7exeLoadEv)
 
 STUB(_ZN4sead13ControllerMgr9sInstanceE)
 
-
 STUB(_ZN2al39initActorWithArchiveNameNoPlacementInfoEPNS_9LiveActorERKNS_13ActorInitInfoERKN4sead14SafeStringBaseIcEEPKc)
 STUB(FUN_0026c70c)
 STUB(_ZN2al20rotateQuatYDirDegreeEPNS_9LiveActorERKN4sead4QuatIfEEf)
@@ -136,7 +91,6 @@ STUB(_ZN2al17ActorActionKeeper20tryStartActionNoAnimEPKc)
 
 STUB(_ZN16NoteObjGenerator12exeDisappearEv)
 STUB(_ZN16NoteObjGenerator7exeMoveEv)
-
 
 STUB(_ZN16WalkerStateChase8exeStartEv)
 STUB(_ZN7NoteObj10receiveMsgEjPN2al9HitSensorES2_)
@@ -192,7 +146,6 @@ STUB(_ZN2al9isInStackEPKv)
 
 STUB(_ZN4sead7ExpHeap6createEjRKNS_14SafeStringBaseIcEEPNS_4HeapENS5_13HeapDirectionEb)
 
-
 STUB(_ZN21alActorSystemFunction22removeFromExecutorDrawEPN2al9LiveActorE)
 STUB(_ZN2al11ModelKeeper4hideEv)
 
@@ -233,7 +186,6 @@ STUB(_ZN2al9HitSensor6updateEv)
 
 STUB(_ZN2al13ActorInitInfo7initNewEPKNS_9ByamlIterERKS0_)
 STUB(_ZNK2al12ActorFactory10getCreatorEPKc)
-
 
 STUB(_ZNK11Application11getRootTaskEv)
 

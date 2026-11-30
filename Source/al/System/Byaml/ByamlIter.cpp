@@ -5,6 +5,8 @@
 
 namespace al {
 
+bool verifiByaml(const u8* data) { return false; }
+
 ByamlIter::ByamlIter()
     : mData(nullptr)
     , mRootNode(nullptr)
@@ -121,6 +123,26 @@ bool ByamlIter::tryConvertFloat(float* out, const ByamlData* data) const
         *out = data->getFloatValue();
         return true;
     }
+    return false;
+}
+
+bool ByamlIter::isExistKey(const char* key) const
+{
+    return false;
+}
+
+bool ByamlIter::tryGetIterByIndex(ByamlIter* out, int index) const
+{
+    return false;
+}
+
+bool ByamlIter::tryGetIterByKey(ByamlIter* out, const char* key) const
+{
+    return false;
+}
+
+bool ByamlIter::tryGetStringByKey(const char** out, const char* key) const
+{
     return false;
 }
 

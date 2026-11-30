@@ -73,4 +73,9 @@ void LiveActor::startClipped() { }
 void LiveActor::endClipped() { }
 void LiveActor::updateCollider() { }
 
+const sead::Matrix34f* LiveActor::getBaseMtx() const { return nullptr; }
+void LiveActor::calcAndSetBaseMtx() { }
+void LiveActor::v22() { }
+void LiveActor::v23() { }
+
 } // namespace al

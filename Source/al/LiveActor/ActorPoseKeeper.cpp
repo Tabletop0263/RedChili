@@ -170,4 +170,23 @@ void ActorPoseKeeperBase::copyPose(const ActorPoseKeeperBase* from)
 {
 }
 
+void ActorPoseKeeperBase::v1() { }
+
+void ActorPoseKeeperTFSV::updatePoseRotate(const sead::Vector3f& rot) { }
+void ActorPoseKeeperTFSV::updatePoseQuat(const sead::Quatf& quat) { }
+void ActorPoseKeeperTFSV::updatePoseMtx(const sead::Matrix34f* mtx) { }
+void ActorPoseKeeperTFSV::calcBaseMtx(sead::Matrix34f* out) { }
+
+void ActorPoseKeeperTFGSV::calcBaseMtx(sead::Matrix34f* out) { }
+
+void ActorPoseKeeperTQSV::updatePoseRotate(const sead::Vector3f& rot) { }
+void ActorPoseKeeperTQSV::updatePoseQuat(const sead::Quatf& quat) { }
+void ActorPoseKeeperTQSV::updatePoseMtx(const sead::Matrix34f* mtx) { }
+void ActorPoseKeeperTQSV::calcBaseMtx(sead::Matrix34f* out) { }
+
+void ActorPoseKeeperTRSV::updatePoseRotate(const sead::Vector3f& rot) { }
+void ActorPoseKeeperTRSV::updatePoseQuat(const sead::Quatf& quat) { }
+void ActorPoseKeeperTRSV::updatePoseMtx(const sead::Matrix34f* mtx) { }
+void ActorPoseKeeperTRSV::calcBaseMtx(sead::Matrix34f* out) { }
+
 } // namespace al

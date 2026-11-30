@@ -31,4 +31,9 @@ const ByamlHashPair* ByamlHashIter::findPair(int keyIdx) const
     return nullptr;
 }
 
+bool ByamlHashIter::getDataByKey(ByamlData* out, int index) const
+{
+    return false;
+}
+
 } // namespace al
