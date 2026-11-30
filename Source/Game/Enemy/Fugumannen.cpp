@@ -24,12 +24,12 @@ Fugumannen::Fugumannen(const sead::SafeString& name)
 {
 }
 
-extern "C" void FUN_0027b51c(al::LiveActor*, const al::ActorInitInfo& info, int)
-{
-}
-extern "C" void FUN_0027ee34(al::LiveActor*, const al::ActorInitInfo& info, int)
-{
-}
+// Stub: original behavior unknown
+static void fugumannenUnk1(al::LiveActor* /*actor*/, const al::ActorInitInfo& /*info*/, int /*i*/) { }
+
+// Stub: original behavior unknown
+static void fugumannenUnk2(al::LiveActor* /*actor*/, const al::ActorInitInfo& /*info*/, int /*i*/) { }
+
 
 void Fugumannen::init(const al::ActorInitInfo& info)
 {
@@ -43,8 +43,8 @@ void Fugumannen::init(const al::ActorInitInfo& info)
     mStateBlowDown = new EnemyStateBlowDown(this, nullptr, "SwimBlowDown", 1);
     al::initNerveState(this, mStateBlowDown, &NrvFugumannen::BlowDown, "state:BlowDown");
     al::startAction(this, "SwimWait");
-    FUN_0027b51c(this, info, 3);
-    FUN_0027ee34(this, info, 3);
+    fugumannenUnk1(this, info, 3);
+    fugumannenUnk2(this, info, 3);
     al::offCollide(this);
     makeActorAppeared();
 }
@@ -57,26 +57,24 @@ void Fugumannen::attackSensor(al::HitSensor* me, al::HitSensor* other)
     }
 }
 
-extern "C" bool FUN_0027b768(u32, al::HitSensor*, al::HitSensor*, al::NerveStateBase*, const al::Nerve*)
-{
-    return false;
-}
-extern "C" bool FUN_0027b704(u32, al::HitSensor*, al::HitSensor*, al::NerveStateBase*)
-{
-    return false;
-}
+// Stub: original behavior unknown
+static bool fugumannenReceiveMsg1(u32 /*msg*/, al::HitSensor* /*other*/, al::HitSensor* /*me*/, al::NerveStateBase* /*state*/, const al::Nerve* /*nerve*/) { return false; }
+
+// Stub: original behavior unknown
+static bool fugumannenReceiveMsg2(u32 /*msg*/, al::HitSensor* /*other*/, al::HitSensor* /*me*/, al::NerveStateBase* /*state*/) { return false; }
+
 
 bool Fugumannen::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* me)
 {
     if (al::isNerve(this, &NrvFugumannen::BlowDown) || al::isSensorName(me, "Attack"))
         return false;
 
-    bool rv = FUN_0027b768(msg, other, me, mStateBlowDown, &NrvFugumannen::BlowDown);
+    bool rv = fugumannenReceiveMsg1(msg, other, me, mStateBlowDown, &NrvFugumannen::BlowDown);
     if (rv) // 💀 ?
         rv = true;
 
     if (!rv && (rv = al::isMsg9(msg), rv)) {
-        FUN_0027b704(msg, other, me, mStateBlowDown);
+        fugumannenReceiveMsg2(msg, other, me, mStateBlowDown);
         al::setNerve(this, &NrvFugumannen::BlowDown);
         return true;
     }
@@ -84,9 +82,9 @@ bool Fugumannen::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* me)
     return rv;
 }
 
-extern "C" void FUN_00240e08(al::LiveActor*, const sead::Vector3f&, float)
-{
-}
+// Stub: original behavior unknown
+static void fugumannenSetDir(al::LiveActor* /*actor*/, const sead::Vector3f& /*dir*/, float /*speed*/) { }
+
 
 void Fugumannen::exeMove()
 {
@@ -94,7 +92,7 @@ void Fugumannen::exeMove()
     sead::Vector3f railDir = al::getRailDir(this);
     if (!al::isLoopRail(this))
         railDir *= -1;
-    FUN_00240e08(this, railDir, 4.0);
+    fugumannenSetDir(this, railDir, 4.0f);
     if (al::isRailReachedGoal(this))
         al::setNerve(this, &NrvFugumannen::Move2);
 }
@@ -104,19 +102,19 @@ void Fugumannen::exeMove2()
     sead::Vector3f railDir = al::getRailDir(this);
     if (!al::isLoopRail(this))
         railDir *= -1;
-    FUN_00240e08(this, railDir, 4.0);
+    fugumannenSetDir(this, railDir, 4.0f);
     if (al::isGreaterStep(this, 45))
         al::setNerve(this, &NrvFugumannen::Move);
 }
 
-extern "C" void FUN_002cd428(al::LiveActor*, al::NerveStateBase*)
-{
-}
+// Stub: original behavior unknown
+static void fugumannenBlowDownEnd(al::LiveActor* /*actor*/, al::NerveStateBase* /*state*/) { }
+
 
 void Fugumannen::exeBlowDown()
 {
     if (al::updateNerveState(this)) {
-        FUN_002cd428(this, mStateBlowDown);
+        fugumannenBlowDownEnd(this, mStateBlowDown);
         kill();
     }
 }
