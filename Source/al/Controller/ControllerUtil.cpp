@@ -5,7 +5,8 @@
 
 namespace al {
 
-extern "C" const u32* FUN_0024edd8()
+// Stub: original behavior unknown
+const u32* getPadMaskPtr()
 {
     return nullptr;
 }
@@ -24,7 +25,7 @@ bool isPadTrigger(int port, int mask)
 { // likely a fakematch
     int masktemp = mask;
     int porttemp = port;
-    const u32* maskPtr = FUN_0024edd8();
+    const u32* maskPtr = getPadMaskPtr();
 
     if (!maskPtr) {
         sead::Controller* controller = sead::ControllerMgr::instance()->getController(porttemp);
