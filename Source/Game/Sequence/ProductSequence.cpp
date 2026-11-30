@@ -86,3 +86,25 @@ void ProductSequence::exeEnding()
             al::setNerve(this, &NrvProductSequence::Title);
     }
 }
+
+void ProductSequence::update() { }
+bool ProductSequence::isDisposable() const { return false; }
+void ProductSequence::exeMysteryBox() { }
+void ProductSequence::exeCourseSelect() { }
+void ProductSequence::exeGameOverRoom() { }
+void ProductSequence::exeUnk1() { }
+void ProductSequence::exeStage() { }
+
+const char* StageStartParamBase::getStageDataName() { return nullptr; }
+int StageStartParamBase::getScenario() { return 0; }
+void* StageStartParamBase::getUnk2() { return nullptr; }
+void* StageStartParamBase::getUnk3() { return nullptr; }
+void* StageStartParamBase::getUnk4() { return nullptr; }
+int StageStartParamBase::getUnk5() { return 0; }
+void StageStartParamBase::gap() { }
+void StageStartParamBase::gap2() { }
+
+const char* ProductStageStartParam::getStageDataName() { return nullptr; }
+void* ProductStageStartParam::getUnk2() { return nullptr; }
+void* ProductStageStartParam::getUnk3() { return nullptr; }
+void* ProductStageStartParam::getUnk4() { return nullptr; }

@@ -15,10 +15,6 @@ STUB(_ZN4sead22BufferedSafeStringBaseIcE7formatVEPKcSt9__va_list)
 
 STUB(FUN_0010073c)
 STUB(_ZN2nn3ndm16SuspendSchedulerEb)
-STUB(_ZN11Application3runEv)
-STUB(_ZN11Application4initEv)
-STUB(_ZN19ApplicationFunction10initializeEv)
-STUB(_ZN2nn3cfg3CTR10InitializeEv)
 
 STUB(_ZN17WalkerStateWanderC1EPN2al9LiveActorEPN4sead7Vector3IfEEPK16WalkerStateParamPK22WalkerStateWanderParam)
 STUB(_ZN18EnemyStateBlowDownC1EPN2al9LiveActorEP23EnemyStateBlowDownParamPKci)
@@ -30,30 +26,7 @@ STUB(_ZN2al8SequenceC1EPKc)
 STUB(_ZN2al8Sequence4unk6Ev)
 STUB(_ZN2al8Sequence6updateEv)
 
-STUB(_ZN15ProductSequence6updateEv)
-STUB(_ZNK15ProductSequence12isDisposableEv)
-
-STUB(_ZN19StageStartParamBase3gapEv)
-STUB(_ZN19StageStartParamBase4gap2Ev)
-STUB(_ZN19StageStartParamBase7getUnk5Ev)
-STUB(_ZN22ProductStageStartParam6getUnkEv)
-STUB(_ZN22ProductStageStartParam7getUnk2Ev)
-STUB(_ZN22ProductStageStartParam7getUnk3Ev)
-STUB(_ZN22ProductStageStartParam7getUnk4Ev)
-
-STUB(_ZN15ProductSequence13exeMysteryBoxEv)
-STUB(_ZN15ProductSequence15exeCourseSelectEv)
-STUB(_ZN15ProductSequence15exeGameOverRoomEv)
-STUB(_ZN15ProductSequence7exeUnk1Ev)
-STUB(_ZN15ProductSequence8exeStageEv)
-
-STUB(_ZN2al11LayoutActor8calcAnimEv)
-STUB(_ZN2al11LayoutActor8movementEv)
-
 STUB(_ZN2al12EffectKeeper23deleteAndClearEffectAllEv)
-
-STUB(_ZN2al11LayoutActor4unk1Ev)
-STUB(_ZN2al11LayoutActor4unk2Ev)
 
 STUB(_ZN19WindowConfirmSingleC1EPKcRKN2al14LayoutInitInfoE)
 STUB(_ZN19WindowConfirmButtonC1EPKcRKN2al14LayoutInitInfoE)
@@ -114,11 +87,6 @@ STUB(_ZN2al11preScaleMtxEPN4sead8Matrix34IfEERKNS0_7Vector3IfEE)
 STUB(_ZN2al12EffectKeeper6updateEv)
 STUB(_ZN2al16syncCollisionMtxEPNS_9LiveActorEPKN4sead8Matrix34IfEE)
 STUB(_ZN2al21setBaseMtxAndCalcAnimEPNS_9LiveActorERKN4sead8Matrix34IfEERKNS2_7Vector3IfEE)
-STUB(_ZN2al11isActionEndEPKNS_11LayoutActorE)
-STUB(_ZN2al11startActionEPNS_11LayoutActorERKN4sead14SafeStringBaseIcEE)
-STUB(_ZN2al15initLayoutActorEPNS_11LayoutActorERKNS_14LayoutInitInfoEPKcS6_)
-STUB(_ZN2al17getActionFrameMaxEPKNS_11LayoutActorE)
-STUB(_ZN2al18setActionFrameRateEPNS_11LayoutActorEf)
 
 STUB(_ZN2al18SwitchAreaDirector4unk1Ev)
 STUB(_ZN2al17SwitchOnAreaGroup6updateERKN4sead7Vector3IfEE)
@@ -171,7 +139,5 @@ STUB(_ZN2al9HitSensor6updateEv)
 
 STUB(_ZN2al13ActorInitInfo7initNewEPKNS_9ByamlIterERKS0_)
 STUB(_ZNK2al12ActorFactory10getCreatorEPKc)
-
-STUB(_ZNK11Application11getRootTaskEv)
 
 #undef STUB

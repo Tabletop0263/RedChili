@@ -39,4 +39,15 @@ void LayoutActor::initNerve(const Nerve* nerve, int step)
     mNerveKeeper = new NerveKeeper(this, nerve, step);
 }
 
+void LayoutActor::movement() { }
+void LayoutActor::calcAnim() { }
+void LayoutActor::unk1() { }
+void LayoutActor::unk2() { }
+
+bool isActionEnd(const LayoutActor* actor) { return false; }
+void startAction(LayoutActor* actor, const sead::SafeString& actionName) { }
+void setActionFrameRate(LayoutActor* actor, float rate) { }
+float getActionFrameMax(const LayoutActor* actor) { return 0.0f; }
+void initLayoutActor(LayoutActor* layoutActor, const LayoutInitInfo& info, const char* archiveName, const char*) { }
+
 } // namespace al
