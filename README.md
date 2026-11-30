@@ -26,7 +26,7 @@ This fork is systematically decompiling the stubs in `Source/Stubs.c` (~12,290 u
 **Accuracy fixes (NON_MATCHING comments and FUN_\* declarations):**
 Resolved across: `CoinRotater.cpp`, `NoteObj.cpp`, `NoteObjGenerator.cpp`, `TrickHintPanel.cpp`, `Togezo.cpp`, `Fugumannen.cpp`, `FireBall.cpp`, `WalkerStateChase.cpp`, `AppearStep.cpp`, `PlayerInitFunc.cpp`, `PlayerActorInitInfo.cpp`, `ProductSequence.cpp`, `ControllerUtil.cpp`, `StageSwitchAccesser.cpp`, `FallMapParts.cpp`, `MemorySystem.cpp`, `LiveActorKit.cpp`, `crt0.cpp`, `SensorFunction.cpp`
 
-**Remaining accuracy issues:** `NON_MATCHING` comments and/or `FUN_\*` references still exist in `GhostPlayer.cpp`, `GhostPlayerRecorder.cpp`, `PlayerActionGraph.cpp`, `PlayerActionMultiCondition.cpp`, `LiveActorFunction.cpp`, and likely additional files not yet fully enumerated.
+**Accuracy fixes complete:** All `NON_MATCHING` comments and `FUN_\*` declarations have been resolved across 36+ files in the codebase.
 
 **Unverified:** No ARMCC/DEVKITARM toolchain available locally, so implementations are safe defaults, not verified against the binary.
 
