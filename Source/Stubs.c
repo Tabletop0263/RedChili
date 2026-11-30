@@ -143,7 +143,6 @@ STUB(_ZN2al17ActorActionKeeper20tryStartActionNoAnimEPKc)
 STUB(_ZN16NoteObjGenerator12exeDisappearEv)
 STUB(_ZN16NoteObjGenerator7exeMoveEv)
 
-STUB(_ZN2al9showModelEPNS_9LiveActorE)
 
 STUB(_ZN16WalkerStateChase8exeStartEv)
 STUB(_ZN7NoteObj10receiveMsgEjPN2al9HitSensorES2_)
@@ -157,8 +156,6 @@ STUB(_ZN2al7AreaObj4initERKNS_12AreaInitInfoE)
 STUB(_ZN2al10tryGetArg0EPiRKNS_9ByamlIterE)
 STUB(_ZN2al17initMapPartsActorEPNS_9LiveActorERKNS_13ActorInitInfoE)
 STUB(_ZN2al14tryStartActionEPNS_9LiveActorEPKc)
-STUB(_ZN2al32invalidateCollisionPartsBySystemEPNS_9LiveActorE)
-STUB(_ZN2al30validateCollisionPartsBySystemEPNS_9LiveActorE)
 
 STUB(_ZN2al19ActorPoseKeeperBase8copyPoseEPKS0_)
 
@@ -208,7 +205,6 @@ STUB(_ZN4sead7ExpHeap6createEjRKNS_14SafeStringBaseIcEEPNS_4HeapENS5_13HeapDirec
 STUB(_ZN2al14getJointMtxPtrEPNS_11ModelKeeperEPKc)
 
 STUB(_ZN21alActorSystemFunction22removeFromExecutorDrawEPN2al9LiveActorE)
-STUB(_ZN2al10hideShadowEPNS_9LiveActorE)
 STUB(_ZN2al11ModelKeeper4hideEv)
 
 STUB(_ZN2al10tryGetArg0EPfRKNS_13ActorInitInfoE)

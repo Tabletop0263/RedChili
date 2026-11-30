@@ -86,6 +86,22 @@ void validateClipping(LiveActor* actor)
         getLiveActorKit()->getClippingDirector()->getClippingActorHolder()->validateClipping(actor);
 }
 
+void showModel(LiveActor* actor)
+{
+}
+
+void hideShadow(LiveActor* actor)
+{
+}
+
+void invalidateCollisionPartsBySystem(LiveActor* actor)
+{
+}
+
+void validateCollisionPartsBySystem(LiveActor* actor)
+{
+}
+
 // ModelKeeper
 
 NON_MATCHING
