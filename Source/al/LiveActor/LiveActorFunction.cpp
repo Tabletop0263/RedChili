@@ -140,6 +140,13 @@ void calcJointPos(sead::Vector3f* out, const LiveActor* actor, const char* joint
     out->z = jointMtx->m[2][3];
 }
 
+const sead::Matrix34f* getJointMtxPtr(const LiveActor* actor, const char* jointName)
+{
+    return nullptr;
+}
+
+} // namespace al
+
 // HitSensorKeeper
 
 HitSensor* getHitSensor(const LiveActor* actor, const char* name)

@@ -194,8 +194,6 @@ STUB(_ZN2al9isInStackEPKv)
 STUB(_ZN4sead7ExpHeap6createEjRKNS_14SafeStringBaseIcEEPNS_4HeapENS5_13HeapDirectionEb)
 
 
-STUB(_ZN2al14getJointMtxPtrEPNS_11ModelKeeperEPKc)
-
 STUB(_ZN21alActorSystemFunction22removeFromExecutorDrawEPN2al9LiveActorE)
 STUB(_ZN2al11ModelKeeper4hideEv)
 
