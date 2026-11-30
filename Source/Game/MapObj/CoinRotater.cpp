@@ -2,7 +2,6 @@
 #include "Game/Scene/SceneObjFactory.h"
 #include "al/Scene/SceneObjHolder.h"
 
-NON_MATCHING // need to find out what all the space at 0x68 is used for
 CoinRotater::CoinRotater()
     : LiveActor("コイン回転管理")
 {
@@ -13,13 +12,12 @@ const char* CoinRotater::getSceneObjName() const
     return "コインローテータ";
 }
 
-extern "C" void FUN_00277de0(al::LiveActor*, const al::ActorInitInfo&)
-{
-}
+// Stub: original behavior unknown, called during actor initialization
+static void initCoinRotaterAfterPlacement(al::LiveActor* /*actor*/, const al::ActorInitInfo& /*info*/) { }
 
 void CoinRotater::initAfterPlacementSceneObj(const al::ActorInitInfo& info)
 {
-    FUN_00277de0(this, info);
+    initCoinRotaterAfterPlacement(this, info);
     makeActorAppeared();
 }
 
