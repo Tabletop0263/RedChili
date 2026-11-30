@@ -234,7 +234,6 @@ STUB(_ZN2al11ModelKeeper4hideEv)
 
 STUB(_ZN2al10tryGetArg0EPfRKNS_13ActorInitInfoE)
 
-STUB(FUN_002cd428)
 STUB(_ZNK2al4Rail14getTotalLengthEv)
 
 STUB(_ZN2al16startHitReactionEPKNS_9LiveActorEPKc)
@@ -249,9 +248,6 @@ STUB(_ZN2al12EffectSystem10startSceneEv)
 STUB(_ZN2al16ClippingDirector7endInitEv)
 STUB(_ZN2al17CollisionDirector7endInitEv)
 
-STUB(_ZN14PlayerInitFunc12getModelInfoEv)
-STUB(_ZN14PlayerInitFunc11getAnimInfoEv)
-STUB(_ZN14PlayerInitFunc12FUN_00260620Ev)
 STUB(_ZN19PlayerAnimFrameCtrlC1Ev)
 
 STUB(_ZN2rp28requestHitReactionToAttackerEjPKN2al9HitSensorES3_)

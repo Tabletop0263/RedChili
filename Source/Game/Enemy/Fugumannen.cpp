@@ -109,7 +109,9 @@ void Fugumannen::exeMove2()
         al::setNerve(this, &NrvFugumannen::Move);
 }
 
-extern "C" void FUN_002cd428(al::LiveActor*, al::NerveStateBase*);
+extern "C" void FUN_002cd428(al::LiveActor*, al::NerveStateBase*)
+{
+}
 
 void Fugumannen::exeBlowDown()
 {
