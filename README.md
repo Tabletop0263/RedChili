@@ -94,7 +94,13 @@ Patches the retail ROM (`Super Mario 3D Land (Europe) (Rev 2).3ds`) to use an 80
 
 **Note:** Code.bin (encrypted ARM code) still contains 400px constants that cannot be safely patched. The decompiled graphics subsystem provides the replacement code path for the 800px mode.
 
-**Verification:** Only 1 of 23 candidate 400 values has real evidence of being a screen width constant (at `0x069b2b4c`, immediately preceded by H=240 at `0x069b2b4a`). None of these patches have been tested on hardware or emulator.
+**Verification:** Exhaustive scan of the entire ROM found exactly **one** screen dimension pair outside code.bin:
+- H=240 at `0x069b2b4a`, W=400 at `0x069b2b4c` (H=240 immediately followed by W=400)
+- No W=320/H=240 pairs (bottom screen dimensions not found as standalone constants)
+- No W=800/H=240 pairs anywhere (the 5 H=240/W=800 byte-pattern hits are coincidental patterns inside larger values, not standalone dimensions)
+- All other 23 isolated 400 values are coincidental — no height neighbor evidence
+
+None of these patches have been tested on hardware or emulator.
 
 ## Credits
 - [open-ead/sead](https://github.com/open-ead/sead)
