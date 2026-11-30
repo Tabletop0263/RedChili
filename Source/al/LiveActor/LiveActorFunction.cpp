@@ -3,6 +3,8 @@
 #include "al/Execute/ExecuteTableHolder.h"
 #include "al/LiveActor/ActorPoseFunction.h"
 #include "al/LiveActor/LiveActorKit.h"
+#include "al/LiveActor/ActorInitInfo.h"
+#include "al/Placement/PlacementFunction.h"
 #include "al/LiveActor/SensorFunction.h"
 #include "al/LiveActor/SubActorFunction.h"
 #include "al/Math/MtxUtil.h"
@@ -187,12 +189,22 @@ void initNerveAction(LiveActor* actor, const char* name, alNerveFunction::NerveA
     startNerveAction(actor, name);
 }
 
-bool tryGetArg0(int* out, const ByamlIter* iter)
+bool tryGetArg0(int* out, const ActorInitInfo& info)
 {
     return false;
 }
 
-bool tryGetArg0(float* out, const ByamlIter* iter)
+bool tryGetArg0(float* out, const ActorInitInfo& info)
+{
+    return false;
+}
+
+bool tryGetQuat(sead::Quatf* out, const PlacementInfo& info)
+{
+    return false;
+}
+
+bool tryGetArg3(int* out, const ActorInitInfo& info)
 {
     return false;
 }
