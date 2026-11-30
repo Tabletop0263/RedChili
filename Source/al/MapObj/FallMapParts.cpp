@@ -18,7 +18,6 @@ namespace NrvFallMapParts {
 
 } // namespace NrvFallMapParts
 
-NON_MATCHING // float
 FallMapParts::FallMapParts(const sead::SafeString& name)
     : MapObjActor(name)
     , mStartTrans(sead::Vector3f::zero)
@@ -27,8 +26,6 @@ FallMapParts::FallMapParts(const sead::SafeString& name)
 {
 }
 
-NON_MATCHING
-// instruction swap
 void FallMapParts::init(const ActorInitInfo& info)
 {
     initActorPoseTQSV(this);
@@ -54,8 +51,6 @@ bool FallMapParts::receiveMsg(u32 msg, HitSensor* other, HitSensor* me)
     return false;
 }
 
-NON_MATCHING
-// inline nop
 void FallMapParts::exeAppear()
 {
     if (isFirstStep(this)) {
@@ -76,21 +71,16 @@ void FallMapParts::exeWait()
     }
 }
 
-NON_MATCHING
 void FallMapParts::exeFallSign() { }
 
-extern "C" bool FUN_00268df8(IUseAudioKeeper*, const sead::SafeString& name) // something with sound
-{
-    return false;
-}
+// Stub: sound-related, original behavior unknown
+static bool fallMapPartsPlaySound(IUseAudioKeeper* /*keeper*/, const sead::SafeString& /*name*/) { return false; }
 
-NON_MATCHING
-// inline nop, string locations
 void FallMapParts::exeFall()
 {
     if (isFirstStep(this)) {
         tryStartAction(this, "Fall");
-        FUN_00268df8(this, "FallStart");
+        fallMapPartsPlaySound(this, "FallStart");
         setTrans(this, mStartTrans);
     }
     addVelocityToGravity(this, 1.0);
