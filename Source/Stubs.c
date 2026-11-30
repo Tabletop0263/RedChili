@@ -151,7 +151,6 @@ STUB(FUN_0026c70c)
 STUB(_ZN2al20addVelocityToGravityEPNS_9LiveActorEf)
 STUB(_ZN2al20rotateQuatYDirDegreeEPNS_9LiveActorERKN4sead4QuatIfEEf)
 
-STUB(FUN_00277de0)
 STUB(_ZN11CoinRotater8movementEv)
 
 STUB(_ZN2al4Rail10calcPosDirEPN4sead7Vector3IfEES4_f)
