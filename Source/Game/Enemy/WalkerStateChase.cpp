@@ -8,7 +8,6 @@ NERVE_DEF(WalkerStateChase, Start)
 
 } // namespace
 
-NON_MATCHING
 WalkerStateChase::WalkerStateChase(al::LiveActor* host, sead::Vector3f* frontPtr, const WalkerStateParam* walkParam, const WalkerStateChaseParam* runParam, bool b)
     : ActorStateBase("ÉNÉäÉ{Å[í«Ç¢Ç©ÇØèÛë‘", host)
     , mFrontPtr(frontPtr)

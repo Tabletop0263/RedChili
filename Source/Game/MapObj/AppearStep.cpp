@@ -20,8 +20,6 @@ AppearStep::AppearStep(const sead::SafeString& name)
 {
 }
 
-NON_MATCHING
-// idk
 void AppearStep::init(const al::ActorInitInfo& info)
 {
     al::initActorPoseTQSV(this);
