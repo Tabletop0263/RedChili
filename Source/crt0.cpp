@@ -52,7 +52,8 @@ Result Service::GetServiceHandle(Handle* out, const char* service, s32, u32) { r
 extern "C" bool LMSi_MemCmp(const void* a, const void* b, int size) { return false; }
 extern "C" bool LMSi_AnalyzeMessageBinary(const void* data, int size) { return false; }
 
-extern "C" void FUN_0010073c() { }
+// Stub: original behavior unknown
+static void crt0UnkFunc() { }
 
 void nn::ndm::SuspendScheduler(bool) { }
 
