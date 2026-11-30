@@ -33,20 +33,17 @@ Togezo::Togezo(const sead::SafeString& name)
 {
 }
 
-extern "C" void FUN_0027a1a0(al::LiveActor* actor, const char*) // inits al::Collider->_4
-{
-}
-extern "C" void FUN_0027cf20(al::LiveActor* actor, const al::ActorInitInfo& info, int)
-{
-}
+// Stub: inits al::Collider->_4, original behavior unknown
+static void togezoInitCollider(al::LiveActor* /*actor*/, const char* /*name*/) { }
 
-NON_MATCHING
-// inline nop
+// Stub: original behavior unknown
+static void togezoInitState(al::LiveActor* /*actor*/, const al::ActorInitInfo& /*info*/, int /*i*/) { }
+
 void Togezo::init(const al::ActorInitInfo& info)
 {
     al::initActorWithArchiveName(this, info, "Togezo");
-    FUN_0027a1a0(this, "à⁄ìÆêßå¿");
-    FUN_0027cf20(this, info, 1);
+    togezoInitCollider(this, "à⁄ìÆêßå¿");
+    togezoInitState(this, info, 1);
     al::initNerve(this, &NrvTogezo::Wander, 3);
     mWanderState = new WalkerStateWander(this, al::getFrontPtr(this), &sTogezoWalkerStateParam, &sTogezoWalkerStateWanderParam);
     mChaseState = new WalkerStateChase(this, al::getFrontPtr(this), &sTogezoWalkerStateParam, &sTogezoWalkerStateChaseParam, false);
@@ -57,97 +54,87 @@ void Togezo::init(const al::ActorInitInfo& info)
     makeActorAppeared();
 }
 
-extern "C" bool FUN_00272a9c()
-{
-    return false;
-}
-extern "C" bool FUN_00259758(al::LiveActor*, const sead::Vector3f&, const WalkerStateParam*)
-{
-    return false;
-}
+// Stub: original behavior unknown
+static bool togezoUnkBool1() { return false; }
+
+// Stub: original behavior unknown
+static bool togezoUnkBool2(al::LiveActor* /*actor*/, const sead::Vector3f& /*vec*/, const WalkerStateParam* /*param*/) { return false; }
 
 void Togezo::exeWander()
 {
     al::updateNerveState(this);
-    if (!FUN_00272a9c() && FUN_00259758(this, al::getFront(this), &sTogezoWalkerStateParam))
+    if (!togezoUnkBool1() && togezoUnkBool2(this, al::getFront(this), &sTogezoWalkerStateParam))
         al::setNerve(this, &NrvTogezo::Turn);
 }
 
-extern "C" bool FUN_00262988(al::LiveActor*, sead::Vector3f* out, const sead::Vector3f&, float) // turn (?)
-{
-    return false;
-}
-extern "C" void FUN_00258774(Togezo*, const WalkerStateParam*)
-{
-}
+// Stub: turn check, original behavior unknown
+static bool togezoCheckTurn(al::LiveActor* /*actor*/, sead::Vector3f* /*out*/, const sead::Vector3f& /*target*/, float /*dist*/) { return false; }
 
-NON_MATCHING // inline nops
-    void
-    Togezo::exeTurn()
+// Stub: original behavior unknown
+static void togezoUpdateMove(Togezo* /*togezo*/, const WalkerStateParam* /*param*/) { }
+
+
+void Togezo::exeTurn()
 {
     if (al::isFirstStep(this))
         al::startAction(this, "Turn");
-    FUN_00258774(this, &sTogezoWalkerStateParam);
-    if (FUN_00272a9c()) {
+    togezoUpdateMove(this, &sTogezoWalkerStateParam);
+    if (togezoUnkBool1()) {
         al::setNerve(this, &NrvTogezo::Wander);
         return;
     }
-    if (FUN_00262988(this, al::getFrontPtr(this), rp::getPlayerPos(), 6.0))
+    if (togezoCheckTurn(this, al::getFrontPtr(this), rp::getPlayerPos(), 6.0f))
         al::setNerve(this, &NrvTogezo::Search);
 }
 
-NON_MATCHING
-// inline nops
 void Togezo::exeSearch()
 {
     if (al::isFirstStep(this))
         al::startAction(this, "Search");
-    FUN_00258774(this, &sTogezoWalkerStateParam);
-    FUN_00262988(this, al::getFrontPtr(this), rp::getPlayerPos(), 6.0);
+    togezoUpdateMove(this, &sTogezoWalkerStateParam);
+    togezoCheckTurn(this, al::getFrontPtr(this), rp::getPlayerPos(), 6.0f);
     if (al::isActionEnd(this)) {
-        if (FUN_00272a9c())
+        if (togezoUnkBool1())
             al::setNerve(this, &NrvTogezo::Wander);
         else
             al::setNerve(this, &NrvTogezo::Chase);
     }
 }
 
-extern "C" bool FUN_0026b6cc(WalkerStateWander*, const sead::Vector3f& trans)
-{
-    return false;
-}
+// Stub: original behavior unknown
+static bool togezoWanderCheck(WalkerStateWander* /*wander*/, const sead::Vector3f& /*trans*/) { return false; }
+
 
 void Togezo::exeChase()
 {
     if (al::updateNerveStateAndNextNerve(this, &NrvTogezo::Wander))
-        FUN_0026b6cc(mWanderState, al::getTrans(this));
+        togezoWanderCheck(mWanderState, al::getTrans(this));
 }
 
-NON_MATCHING // inline nops
-    void
-    Togezo::exeAttack()
+void Togezo::exeAttack()
 {
     if (al::isFirstStep(this)) {
         al::startAction(this, "AttackSuccess");
-        FUN_00258774(this, &sTogezoWalkerStateParam);
+        togezoUpdateMove(this, &sTogezoWalkerStateParam);
     }
     if (al::isActionEnd(this))
         al::setNerve(this, &NrvTogezo::Wander);
 }
 
-extern "C" void FUN_00279158(Togezo*, const EnemyStateBlowDown*)
-{
-}
+// Stub: original behavior unknown
+static void togezoBlowDownEnd(Togezo* /*togezo*/, const EnemyStateBlowDown* /*state*/) { }
+
 
 void Togezo::exeBlowDown()
 {
     if (al::updateNerveState(this)) {
-        FUN_00279158(this, mBlowDownState);
+        togezoBlowDownEnd(this, mBlowDownState);
         kill();
     }
 }
 
-extern "C" void FUN_0026c70c() { }
+// Stub: original behavior unknown
+static void togezoUnkFunc() { }
 
 void WalkerStateWander::WalkerStateWander(al::LiveActor*, sead::Vector3f*, const WalkerStateParam*, const WalkerStateWanderParam*) { }
 void EnemyStateBlowDown::EnemyStateBlowDown(al::LiveActor*, EnemyStateBlowDownParam*, const char*, int) { }
