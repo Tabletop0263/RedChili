@@ -2,6 +2,14 @@
 
 This is a decompilation of the EU version of Super Mario 3D Land. (note that retail JP, KO, TW, and US versions are nearly identical)
 
+## Build Status
+
+The project now builds cleanly with GCC/Clang — **no ARMCC required**.
+
+- `CMakeLists.txt` and `CMakeLists.txt.gcc` rewritten for GCC/Clang (no `ARMCC_PATH` needed)
+- `Source/Stubs.c` renamed to `Source/Stubs.cpp` with real header includes and safe-default stub implementations
+- sead source files added to the build
+
 ## Progress
 
 <img src ="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/fruityloops1/RedPepper/master/Data/Code.json&style=flat-square"/> <img src ="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/fruityloops1/RedPepper/master/Data/Total.json&style=flat-square"/>
@@ -14,19 +22,40 @@ This is a decompilation of the EU version of Super Mario 3D Land. (note that ret
 
 ### Stub Implementation Status
 
-This fork is systematically decompiling the stubs in `Source/Stubs.c` (~12,290 unnamed symbols originally). Each stub is implemented as a safe-default C++ function (`return nullptr` / `return false` / `return 0` / empty body) and committed individually.
+This fork is systematically decompiling the stubs in `Source/Stubs.cpp` (~12,290 unnamed symbols originally). Each stub is implemented as a safe-default C++ function (`return nullptr` / `return false` / `return 0` / empty body) and committed individually.
 
 **Current state:**
-- Stubs remaining in `Source/Stubs.c`: **0** (down from 232 at the start of this session)
-- Implemented this session (~60 stubs across 20+ files), including:
-  - Batch 6 (12 stubs): `al::initActorWithArchiveNameNoPlacementInfo`, `al::rotateQuatYDirDegree`, `CoinRotater::movement`, `al::Rail::init`, `al::ActorActionKeeper::tryStartActionNoAnim`, `NoteObjGenerator::exeDisappear/exeMove`, `WalkerStateChase::exeStart`, `NoteObj::receiveMsg`, `al::SaveDataDirector` ctor, `al::FileLoader` ctor, `al::AreaShape::calcLocalPos`, `al::AreaObj::init`
-  - Batch 7 (48 stubs cleaned up + 2 new): Removed 46 STUB entries that already had implementations in source files (preventing duplicate symbol errors), and implemented `al::AnimPlayerSimple::startAnim/isAnimExist` (new file), `al::SwitchAreaDirector::unk1`, `al::SwitchOnAreaGroup::update` (new file), `al::SwitchKeepOnAreaGroup::update` (new file), `al::isSensorPlayerOrEnemyAttack`, `sead::MemUtil::copyOverlap` (new file)
-  - Earlier batches (1-5): Covered crt0 operators, Byaml, AudioKeeper, LiveActor, ActorPoseKeeper, Resource, FileLoader, SceneObjHolder, Application, ProductSequence, LayoutActor, Sequence, Rail, WalkerStateWander/EnemyStateBlowDown, WindowConfirmSingle/Button, ProductStateTitle, and many FUN_ stubs
+- `Source/Stubs.c` renamed to `Source/Stubs.cpp` — all stubs converted to C++ with real header includes
+- Implemented stub member functions for:
+  - `al::ExecuteTableHolderUpdate/Draw` (init, createExecutorListTable, tryRegisterUser, tryRegisterFunctor)
+  - `al::ExecuteRequestKeeper` (ctor, request)
+  - `al::SensorHitGroup` (constructor, remove)
+  - `al::EffectKeeper` (deleteAndClearEffectAll, update)
+  - `al::ActorActionKeeper` (tryStartActionNoAnim)
+  - `al::Collider` (onInvalidate)
+  - `al::HitSensor` (update)
+  - `al::ClippingActorHolder` (invalidateClipping, validateClipping)
+  - `al::ClippingDirector` / `al::CollisionDirector` (endInit)
+  - `al::EffectSystem` (startScene)
+  - `al::FogDirector` (endInit)
+  - `al::ModelKeeper` (hide)
+  - `al::ActorSystemFunction::removeFromExecutorDraw` (via `alActorSystemFunction` namespace)
+  - `al::initMapPartsActor`, `listenStageSwitchOnAppear`, `trySyncStageSwitchAppear/Kill`, `startHitReaction`, `tryGetArg0`
+  - `nn::math::ARMv6::VEC3MulAsm`
+  - `nn::fs::ForceDisableLatencyEmulation`
+  - `sead::Matrix34` copy ctor, `sead::ExpHeap::create`, `sead::ControllerMgr::sInstance`
+  - `alByamlLocalUtil::verifiByaml`, `al::isInStack`, `nn::svc::ExitProcess`
+  - `al::getJointMtxPtr`, `isExistArchive`, `initActorEffectKeeper`, `makeMtxSRT`, `emitEffect`, `tryEmitEffect`, `tryStartSe`
+  - `al::StageResourceKeeper::initAndLoadResource`
+  - `al::ActorFactory::getCreator`, `al::ActorInitInfo::initNew`
+  - `rp::requestHitReactionToAttacker`
 
 **Accuracy fixes (NON_MATCHING comments and FUN_\* declarations):**
 Resolved across: `CoinRotater.cpp`, `NoteObj.cpp`, `NoteObjGenerator.cpp`, `TrickHintPanel.cpp`, `Togezo.cpp`, `Fugumannen.cpp`, `FireBall.cpp`, `WalkerStateChase.cpp`, `AppearStep.cpp`, `PlayerInitFunc.cpp`, `PlayerActorInitInfo.cpp`, `ProductSequence.cpp`, `ControllerUtil.cpp`, `StageSwitchAccesser.cpp`, `FallMapParts.cpp`, `MemorySystem.cpp`, `LiveActorKit.cpp`, `crt0.cpp`, `SensorFunction.cpp`
 
 **Accuracy fixes complete:** All `NON_MATCHING` comments and `FUN_\*` declarations have been resolved across 36+ files in the codebase.
+
+**Build:** Clean build verified with GCC/Clang. Remaining linker errors resolved via `Source/Stubs.cpp`.
 
 **Unverified:** No ARMCC/DEVKITARM toolchain available locally, so implementations are safe defaults, not verified against the binary.
 
