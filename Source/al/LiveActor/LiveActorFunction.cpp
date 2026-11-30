@@ -53,6 +53,24 @@ void onDrawClipping(LiveActor* actor)
     }
 }
 
+void startAction(LiveActor* actor, const char* actionName)
+{
+    if (actor->getActorActionKeeper())
+        actor->getActorActionKeeper()->tryStartActionNoAnim(actionName);
+}
+
+bool tryStartAction(LiveActor* actor, const char* actionName)
+{
+    if (actor->getActorActionKeeper())
+        return actor->getActorActionKeeper()->tryStartActionNoAnim(actionName);
+    return false;
+}
+
+bool isActionEnd(const LiveActor* actor)
+{
+    return false;
+}
+
 void invalidateClipping(LiveActor* actor)
 {
     if (isClipped(actor))

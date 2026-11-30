@@ -89,9 +89,6 @@ STUB(_ZN21WalkerStateChaseParamC1EbbfffffPKcS1_)
 STUB(_ZN22WalkerStateWanderParamC1EiifffPKcS1_)
 STUB(_ZN2al14initNerveStateEPNS_9IUseNerveEPNS_14NerveStateBaseEPKNS_5NerveEPKc)
 
-STUB(_ZN2al11startActionEPNS_9LiveActorEPKc)
-STUB(_ZN2al11isActionEndEPKNS_9LiveActorE)
-
 
 STUB(_ZN2al8SequenceC1EPKc)
 STUB(_ZN2al8Sequence4unk6Ev)
@@ -134,7 +131,6 @@ STUB(_ZN2al24trySyncStageSwitchAppearEPNS_9LiveActorE)
 
 STUB(_ZN2al39initActorWithArchiveNameNoPlacementInfoEPNS_9LiveActorERKNS_13ActorInitInfoERKN4sead14SafeStringBaseIcEEPKc)
 STUB(FUN_0026c70c)
-STUB(_ZN2al20addVelocityToGravityEPNS_9LiveActorEf)
 STUB(_ZN2al20rotateQuatYDirDegreeEPNS_9LiveActorERKN4sead4QuatIfEEf)
 
 STUB(_ZN11CoinRotater8movementEv)
@@ -164,8 +160,6 @@ STUB(_ZN2al7AreaObj4initERKNS_12AreaInitInfoE)
 STUB(_ZN2al10tryGetArg0EPiRKNS_9ByamlIterE)
 STUB(_ZN2al17initMapPartsActorEPNS_9LiveActorERKNS_13ActorInitInfoE)
 STUB(_ZN2al14tryStartActionEPNS_9LiveActorEPKc)
-STUB(_ZN2al13scaleVelocityEPNS_9LiveActorEf)
-STUB(_ZN2al13resetPositionEPNS_9LiveActorE)
 STUB(_ZN2al32invalidateCollisionPartsBySystemEPNS_9LiveActorE)
 STUB(_ZN2al30validateCollisionPartsBySystemEPNS_9LiveActorE)
 

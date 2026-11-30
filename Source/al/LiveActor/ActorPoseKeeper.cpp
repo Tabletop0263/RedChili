@@ -143,6 +143,20 @@ void calcUpDir(sead::Vector3f* out, const LiveActor* actor)
     out->z = baseMtx.m[2][1];
 }
 
+void resetPosition(LiveActor* actor) { *actor->getActorPoseKeeper()->getTransPtr() = sead::Vector3f::zero; }
+void addVelocityToGravity(LiveActor* actor, float amount)
+{
+    sead::Vector3f* velocity = actor->getActorPoseKeeper()->getVelocityPtr();
+    velocity->y += amount * actor->getActorPoseKeeper()->getGravity().y;
+}
+void scaleVelocity(LiveActor* actor, float amount)
+{
+    sead::Vector3f* velocity = actor->getActorPoseKeeper()->getVelocityPtr();
+    velocity->x *= amount;
+    velocity->y *= amount;
+    velocity->z *= amount;
+}
+
 void calcFrontDir(sead::Vector3f* out, const LiveActor* actor)
 {
     sead::Matrix34f baseMtx;
