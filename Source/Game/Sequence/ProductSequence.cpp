@@ -41,17 +41,15 @@ ProductSequence::ProductSequence(const char* name)
 {
 }
 
-NON_MATCHING void ProductSequence::init() { } // needed for vtable
+void ProductSequence::init() { } // needed for vtable
 
-extern "C" bool FUN_0025ba7c(const char*)
-{
-    return false;
-}
+// Stub: original behavior unknown
+static bool productSeqCheckTitle(const char* /*name*/) { return false; }
 
 void ProductSequence::exeTitle()
 {
     if (al::updateNerveState(this)) {
-        if (FUN_0025ba7c("オープニング実行"))
+        if (productSeqCheckTitle("オープニング実行"))
             al::setNerve(this, &NrvProductSequence::CourseSelect);
         else
             al::setNerve(this, &NrvProductSequence::Opening);
@@ -72,15 +70,13 @@ void ProductSequence::exeKinopioHouse()
     }
 }
 
-extern "C" bool FUN_0025ddd0()
-{
-    return false;
-}
+// Stub: original behavior unknown
+static bool productSeqCheckEnding() { return false; }
 
 void ProductSequence::exeEnding()
 {
     if (al::updateNerveState(this)) {
-        if (FUN_0025ddd0())
+        if (productSeqCheckEnding())
             al::setNerve(this, &NrvProductSequence::Unk1);
         else
             al::setNerve(this, &NrvProductSequence::Title);

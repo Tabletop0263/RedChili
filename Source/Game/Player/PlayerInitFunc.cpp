@@ -12,7 +12,7 @@ const PlayerAnimInfo* getAnimInfo()
     return nullptr;
 }
 
-void* FUN_00260620()
+void* unkFunc00260620()
 {
     return nullptr;
 }
