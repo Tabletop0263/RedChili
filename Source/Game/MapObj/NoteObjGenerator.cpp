@@ -32,19 +32,20 @@ NoteObjGenerator::NoteObjGenerator(const sead::SafeString& name)
 {
 }
 
-extern "C" void FUN_00270fc4(al::LiveActor*, float, int); // MtxConnector (?)
-extern "C" void FUN_001d581c()
-{
-}
+// Forward declaration: defined in NoteObj.cpp
+void noteObjMtxConnector(al::LiveActor*, float, int);
+
+// Stub: original behavior unknown
+static void noteObjUnkFunc() { }
 
 void NoteObjGenerator::exeWait()
 {
     if (al::isOnSwitchA(this)) {
         al::invalidateClipping(this);
         al::showModel(this);
-        FUN_00270fc4(this, 70.0, 1);
+        noteObjMtxConnector(this, 70.0f, 1);
         al::startAction(this, "Wait");
-        FUN_001d581c();
+        noteObjUnkFunc();
         al::startNerveAction(this, "Move");
     }
 }

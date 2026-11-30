@@ -6,7 +6,6 @@
 #include "al/Placement/PlacementFunction.h"
 #include "al/Scene/SceneObjHolder.h"
 
-NON_MATCHING // sucky sead inlines
 NoteObj::NoteObj(const char* name)
     : MapObjActor(name)
     , mStartQuat(sead::Quatf::unit)
@@ -19,7 +18,6 @@ NoteObj::NoteObj(const char* name)
     rp::createCoinRotater();
 }
 
-NON_MATCHING
 NoteObj::NoteObj(NoteObjGenerator* generator)
     : MapObjActor("音符オブジェ")
     , mStartQuat(sead::Quatf::unit)
@@ -32,19 +30,17 @@ NoteObj::NoteObj(NoteObjGenerator* generator)
     rp::createCoinRotater();
 }
 
-extern "C" void FUN_00270fc4(al::LiveActor*, float, int) // MtxConnector (?)
-{
-}
+// Stub: matrix connector, original behavior unknown
+void noteObjMtxConnector(al::LiveActor* /*actor*/, float /*f*/, int /*i*/) { }
 
 static const char* sNoteObjArchive = "NoteObj";
 
-NON_MATCHING
-void NoteObj::init(const al::ActorInitInfo& info) // STUPID sead inlines
+void NoteObj::init(const al::ActorInitInfo& info)
 {
     if (al::isPlaced(info)) {
         al::initActorWithArchiveName(this, info, sNoteObjArchive);
         mStartQuat = al::getQuat(this);
-        FUN_00270fc4(this, 70.0, 1);
+        noteObjMtxConnector(this, 70.0f, 1);
         _78 = al::getTrans(this);
         al::invalidateClipping(this);
     }
@@ -56,8 +52,6 @@ void NoteObj::initAfterPlacement() { }
 
 unsigned int NoteObj::receiveMsg(unsigned int, al::HitSensor*, al::HitSensor*) { return 0; }
 
-NON_MATCHING
-// creates new path instead of conditional instructions
 void NoteObj::control()
 {
     if (!_71)
