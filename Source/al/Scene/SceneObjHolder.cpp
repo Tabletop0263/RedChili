@@ -1,6 +1,12 @@
 #include "al/Scene/SceneObjHolder.h"
 #include "Game/System/Application.h"
 
+namespace SceneObjFactory {
+
+al::SceneObjHolder* createSceneObjHolder() { return nullptr; }
+
+} // namespace SceneObjFactory
+
 namespace al {
 
 #pragma no_inline // probably belongs in another file

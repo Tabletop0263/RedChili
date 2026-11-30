@@ -6,27 +6,12 @@
         __nop();                                           \
     } // filled with nops so linker doesnt nop out bl calls to stub functions
 
-STUB(_ZN4sead9IDisposerD1Ev)
-STUB(_ZN4sead9IDisposerC1EPNS_4HeapENS0_14HeapNullOptionE)
-
-STUB(_ZN2al20findOrCreateResourceERKN4sead14SafeStringBaseIcEE)
-STUB(_ZNK2al8Resource7getBymlERKN4sead14SafeStringBaseIcEE)
-
-STUB(_ZN15SceneObjFactory20createSceneObjHolderEv)
-
-STUB(LMSi_MemCmp)
-STUB(LMSi_AnalyzeMessageBinary)
-
 STUB(_ZTVN10__cxxabiv117__class_type_infoE) // why
 STUB(_ZTVN10__cxxabiv120__si_class_type_infoE)
 
 STUB(_ZN4sead22BufferedSafeStringBaseIcE6formatEPKcz)
 
 STUB(_ZN4sead22BufferedSafeStringBaseIcE7formatVEPKcSt9__va_list)
-
-STUB(_ZN2al10FileLoader11loadArchiveERKN4sead14SafeStringBaseIcEEPNS1_10FileDeviceE)
-
-STUB(_ZN2nn3srv6detail7Service16GetServiceHandleEPNS_6HandleEPKcij)
 
 STUB(FUN_0010073c)
 STUB(_ZN2nn3ndm16SuspendSchedulerEb)

@@ -1,6 +1,8 @@
 #include <nn/svc/svc_Api.h>
 #include <new>
 #include <sead/heap/seadHeap.h>
+#include <sead/heap/seadDisposer.h>
+#include <nn/srv/detail/srv_Service.h>
 
 extern "C" void nninitRegion()
 {
@@ -31,6 +33,22 @@ void* operator new[](unsigned int size, sead::Heap* heap, int align) { return nu
 void operator delete(void* ptr) {}
 
 __attribute__((weak)) void __cxa_pure_virtual() {}
+
+sead::IDisposer::~IDisposer() { }
+sead::IDisposer::IDisposer(sead::Heap* heap, sead::IDisposer::HeapNullOption option) { }
+
+namespace nn {
+namespace srv {
+namespace detail {
+
+Result Service::GetServiceHandle(Handle* out, const char* service, s32, u32) { return Result(0); }
+
+} // namespace detail
+} // namespace srv
+} // namespace nn
+
+extern "C" bool LMSi_MemCmp(const void* a, const void* b, int size) { return false; }
+extern "C" bool LMSi_AnalyzeMessageBinary(const void* data, int size) { return false; }
 
 // clang-format off
 extern "C" __asm void __ctr_start()   
