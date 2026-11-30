@@ -5,7 +5,10 @@
 
 namespace al {
 
-extern "C" const u32* FUN_0024edd8();
+extern "C" const u32* FUN_0024edd8()
+{
+    return nullptr;
+}
 
 bool isPadTrigger(int port, int mask)
 { // likely a fakematch
