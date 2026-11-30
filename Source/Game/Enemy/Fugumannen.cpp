@@ -74,7 +74,9 @@ bool Fugumannen::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* me)
     return rv;
 }
 
-extern "C" void FUN_00240e08(al::LiveActor*, const sead::Vector3f&, float);
+extern "C" void FUN_00240e08(al::LiveActor*, const sead::Vector3f&, float)
+{
+}
 
 void Fugumannen::exeMove()
 {
