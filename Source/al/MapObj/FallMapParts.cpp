@@ -79,7 +79,10 @@ void FallMapParts::exeWait()
 NON_MATCHING
 void FallMapParts::exeFallSign() { }
 
-extern "C" bool FUN_00268df8(IUseAudioKeeper*, const sead::SafeString& name); // something with sound
+extern "C" bool FUN_00268df8(IUseAudioKeeper*, const sead::SafeString& name) // something with sound
+{
+    return false;
+}
 
 NON_MATCHING
 // inline nop, string locations
