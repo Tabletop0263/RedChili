@@ -66,7 +66,10 @@ void Togezo::exeWander()
         al::setNerve(this, &NrvTogezo::Turn);
 }
 
-extern "C" bool FUN_00262988(al::LiveActor*, sead::Vector3f* out, const sead::Vector3f&, float); // turn (?)
+extern "C" bool FUN_00262988(al::LiveActor*, sead::Vector3f* out, const sead::Vector3f&, float) // turn (?)
+{
+    return false;
+}
 extern "C" void FUN_00258774(Togezo*, const WalkerStateParam*);
 
 NON_MATCHING // inline nops
