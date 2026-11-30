@@ -22,10 +22,6 @@ STUB(_ZN21WalkerStateChaseParamC1EbbfffffPKcS1_)
 STUB(_ZN22WalkerStateWanderParamC1EiifffPKcS1_)
 STUB(_ZN2al14initNerveStateEPNS_9IUseNerveEPNS_14NerveStateBaseEPKNS_5NerveEPKc)
 
-STUB(_ZN2al8SequenceC1EPKc)
-STUB(_ZN2al8Sequence4unk6Ev)
-STUB(_ZN2al8Sequence6updateEv)
-
 STUB(_ZN2al12EffectKeeper23deleteAndClearEffectAllEv)
 
 STUB(_ZN19WindowConfirmSingleC1EPKcRKN2al14LayoutInitInfoE)
@@ -70,23 +66,8 @@ STUB(_ZN2al13tryEmitEffectEPNS_16IUseEffectKeeperEPKc)
 STUB(_ZN2al10tryStartSeEPNS_15IUseAudioKeeperERKN4sead14SafeStringBaseIcEEi)
 STUB(_ZN4sead8Matrix34IfEC1ERKS1_)
 
-STUB(_ZN2al9tryGetArgEPfRKNS_9ByamlIterEPKc)
-STUB(_ZN2al9tryGetArgEPiRKNS_9ByamlIterEPKc)
-STUB(_ZN2al12moveSyncRailEPNS_9LiveActorEf)
-STUB(_ZN2al16moveSyncRailLoopEPNS_9LiveActorEf)
-STUB(_ZN2al16moveSyncRailTurnEPNS_9LiveActorEf)
-
-STUB(_ZN2al4Rail23calcNearestRailPosCoordERKN4sead7Vector3IfEEf)
-
 STUB(_ZN2al16AnimPlayerSimple9startAnimEPKc)
 STUB(_ZNK2al16AnimPlayerSimple11isAnimExistEPKc)
-
-STUB(_ZN2al10isCollidedEPKNS_9LiveActorE)
-
-STUB(_ZN2al11preScaleMtxEPN4sead8Matrix34IfEERKNS0_7Vector3IfEE)
-STUB(_ZN2al12EffectKeeper6updateEv)
-STUB(_ZN2al16syncCollisionMtxEPNS_9LiveActorEPKN4sead8Matrix34IfEE)
-STUB(_ZN2al21setBaseMtxAndCalcAnimEPNS_9LiveActorERKN4sead8Matrix34IfEERKNS2_7Vector3IfEE)
 
 STUB(_ZN2al18SwitchAreaDirector4unk1Ev)
 STUB(_ZN2al17SwitchOnAreaGroup6updateERKN4sead7Vector3IfEE)
@@ -103,8 +84,6 @@ STUB(_ZN21alActorSystemFunction22removeFromExecutorDrawEPN2al9LiveActorE)
 STUB(_ZN2al11ModelKeeper4hideEv)
 
 STUB(_ZN2al10tryGetArg0EPfRKNS_13ActorInitInfoE)
-
-STUB(_ZNK2al4Rail14getTotalLengthEv)
 
 STUB(_ZN2al16startHitReactionEPKNS_9LiveActorEPKc)
 

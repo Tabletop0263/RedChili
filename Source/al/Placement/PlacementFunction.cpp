@@ -26,6 +26,16 @@ bool isPlaced(const ActorInitInfo& info)
     return info.mPlacementInfo->isValid();
 }
 
+bool tryGetArg(float* out, const PlacementInfo& info, const char* argName)
+{
+    return false;
+}
+
+bool tryGetArg(int* out, const PlacementInfo& info, const char* argName)
+{
+    return false;
+}
+
 bool tryGetObjectName(const char** out, const al::ActorInitInfo& info)
 {
     return tryGetObjectName(out, getPlacementInfo(info));

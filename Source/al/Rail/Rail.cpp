@@ -11,4 +11,9 @@ Rail::Rail()
 {
 }
 
+float Rail::getTotalLength() const { return 0.0f; }
+float Rail::normalizeLength(float) const { return 0.0f; }
+void Rail::calcPosDir(sead::Vector3f*, sead::Vector3f*, float) { }
+float Rail::calcNearestRailPosCoord(const sead::Vector3f&, float) { return 0.0f; }
+
 } // namespace al

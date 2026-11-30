@@ -33,4 +33,8 @@ bool isExistRail(const LiveActor* actor)
     return false;
 }
 
+void moveSyncRail(LiveActor*, float) { }
+void moveSyncRailLoop(LiveActor*, float) { }
+void moveSyncRailTurn(LiveActor*, float) { }
+
 } // namespace al

@@ -209,4 +209,6 @@ bool tryGetArg3(int* out, const ActorInitInfo& info)
     return false;
 }
 
+void setBaseMtxAndCalcAnim(LiveActor*, const sead::Matrix34f&, const sead::Vector3f&) { }
+
 } // namespace al
