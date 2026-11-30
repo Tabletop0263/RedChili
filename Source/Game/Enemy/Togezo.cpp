@@ -49,7 +49,10 @@ void Togezo::init(const al::ActorInitInfo& info)
     makeActorAppeared();
 }
 
-extern "C" bool FUN_00272a9c();
+extern "C" bool FUN_00272a9c()
+{
+    return false;
+}
 extern "C" bool FUN_00259758(al::LiveActor*, const sead::Vector3f&, const WalkerStateParam*);
 
 void Togezo::exeWander()
