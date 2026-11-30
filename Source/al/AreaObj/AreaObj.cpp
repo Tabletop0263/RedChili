@@ -25,4 +25,6 @@ bool AreaObj::isInVolume(const sead::Vector3f& trans) const
     return false;
 }
 
+void AreaObj::init(const AreaInitInfo&) { }
+
 } // namespace al

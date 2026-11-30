@@ -28,6 +28,8 @@ void initActorWithArchiveName(LiveActor* actor, const ActorInitInfo& info, const
     initActorImpl(actor, info, archiveName.cstr(), StringTmp<256>("ObjectData/%s", archiveName.cstr()), suffix);
 }
 
+void initActorWithArchiveNameNoPlacementInfo(LiveActor* actor, const ActorInitInfo& info, const sead::SafeStringBase<char>& archiveName, const char* suffix) { }
+
 void initCreateActorNoPlacementInfo(LiveActor* actor, const ActorInitInfo& hostInfo)
 {
     PlacementInfo placementInfo;

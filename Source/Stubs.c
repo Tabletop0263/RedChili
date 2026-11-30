@@ -9,30 +9,8 @@
 STUB(_ZTVN10__cxxabiv117__class_type_infoE) // why
 STUB(_ZTVN10__cxxabiv120__si_class_type_infoE)
 
-STUB(_ZN2al39initActorWithArchiveNameNoPlacementInfoEPNS_9LiveActorERKNS_13ActorInitInfoERKN4sead14SafeStringBaseIcEEPKc)
-STUB(FUN_0026c70c)
-STUB(_ZN2al20rotateQuatYDirDegreeEPNS_9LiveActorERKN4sead4QuatIfEEf)
-
-STUB(_ZN11CoinRotater8movementEv)
-
 STUB(_ZN2al4Rail10calcPosDirEPN4sead7Vector3IfEES4_f)
 STUB(_ZNK2al4Rail15normalizeLengthEf)
-
-STUB(_ZN2al4Rail4initERKNS_9ByamlIterE)
-
-STUB(_ZN2al17ActorActionKeeper20tryStartActionNoAnimEPKc)
-
-STUB(_ZN16NoteObjGenerator12exeDisappearEv)
-STUB(_ZN16NoteObjGenerator7exeMoveEv)
-
-STUB(_ZN16WalkerStateChase8exeStartEv)
-STUB(_ZN7NoteObj10receiveMsgEjPN2al9HitSensorES2_)
-
-STUB(_ZN2al16SaveDataDirectorC1Eji)
-STUB(_ZN2al10FileLoaderC1Ei)
-
-STUB(_ZNK2al9AreaShape12calcLocalPosEPN4sead7Vector3IfEERKS3_)
-STUB(_ZN2al7AreaObj4initERKNS_12AreaInitInfoE)
 
 STUB(_ZN2al17initMapPartsActorEPNS_9LiveActorERKNS_13ActorInitInfoE)
 STUB(_ZN2al14tryStartActionEPNS_9LiveActorEPKc)
@@ -61,8 +39,6 @@ STUB(_ZN4sead7ExpHeap6createEjRKNS_14SafeStringBaseIcEEPNS_4HeapENS5_13HeapDirec
 
 STUB(_ZN21alActorSystemFunction22removeFromExecutorDrawEPN2al9LiveActorE)
 STUB(_ZN2al11ModelKeeper4hideEv)
-
-STUB(_ZN2al10tryGetArg0EPfRKNS_13ActorInitInfoE)
 
 STUB(_ZN2al16startHitReactionEPKNS_9LiveActorEPKc)
 

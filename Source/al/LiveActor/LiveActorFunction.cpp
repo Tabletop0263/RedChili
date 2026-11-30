@@ -211,4 +211,6 @@ bool tryGetArg3(int* out, const ActorInitInfo& info)
 
 void setBaseMtxAndCalcAnim(LiveActor*, const sead::Matrix34f&, const sead::Vector3f&) { }
 
+void rotateQuatYDirDegree(LiveActor*, const sead::Quatf&, float) { }
+
 } // namespace al

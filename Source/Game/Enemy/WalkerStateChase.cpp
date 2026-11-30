@@ -21,3 +21,5 @@ WalkerStateChase::WalkerStateChase(al::LiveActor* host, sead::Vector3f* frontPtr
         mRunParam = &sDefaultParam;
     initNerve(&NrvWalkerStateChase::Start);
 }
+
+void WalkerStateChase::exeStart() { }

@@ -23,6 +23,8 @@ void CoinRotater::initAfterPlacementSceneObj(const al::ActorInitInfo& info)
     makeActorAppeared();
 }
 
+void CoinRotater::movement() { }
+
 namespace rp {
 
 void createCoinRotater()

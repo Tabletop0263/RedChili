@@ -53,3 +53,6 @@ void NoteObjGenerator::exeSuccess()
     if (al::isGreaterEqualStep(this, 12))
         kill();
 }
+
+void NoteObjGenerator::exeDisappear() { }
+void NoteObjGenerator::exeMove() { }

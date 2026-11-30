@@ -54,6 +54,8 @@ void NoteObj::init(const al::ActorInitInfo& info) // STUPID sead inlines
 
 void NoteObj::initAfterPlacement() { }
 
+unsigned int NoteObj::receiveMsg(unsigned int, al::HitSensor*, al::HitSensor*) { return 0; }
+
 NON_MATCHING
 // creates new path instead of conditional instructions
 void NoteObj::control()

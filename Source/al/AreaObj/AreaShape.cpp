@@ -14,4 +14,6 @@ void AreaShape::setScale(const sead::Vector3f& scale)
     mScale = scale;
 }
 
+void AreaShape::calcLocalPos(sead::Vector3f*, const sead::Vector3f&) const { }
+
 } // namespace al
